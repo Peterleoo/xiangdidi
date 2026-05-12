@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>象滴滴 - 品质租房平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="wechat-header">
+        <div class="nav-bar">
+            <div class="nav-left">
+                <span class="back-btn" id="backBtn" style="display: none;">‹</span>
+                <span class="nav-title" id="navTitle">象滴滴</span>
+                <span class="nav-subtitle" id="navSubtitle">品质租房平台</span>
+            </div>
+            <div class="nav-right">
+                <span class="more-btn">⋯</span>
+                <span class="close-btn">◯</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+
+        <!-- ========== 首页 ========== -->
+        <div class="page" id="homePage">
+            <div class="banner-section">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        <h1>品质好房<br>真实可靠</h1>
+                    </div>
+                    <div class="banner-image">
+                        <div class="room-preview">
+                            <img src="https://picsum.photos/seed/banner/200/150" alt="房间">
+                            <span class="badge">房源核验保障</span>
+                            <span class="sub-badge">安心租好房</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category-tabs">
+                <span class="tab active" data-cat="all">全部</span>
+                <span class="tab" data-cat="whole">整租</span>
+                <span class="tab" data-cat="share">合租</span>
+                <span class="tab" data-cat="single">独栋</span>
+                <span class="tab" data-cat="short">短租</span>
+            </div>
+
+            <div class="search-section">
+                <div class="location-picker">
+                    <span>长沙</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="商圈/小区/地铁/地点" id="searchInput">
+                </div>
+            </div>
+
+            <button class="search-btn" id="searchBtn">查看房源</button>
+
+            <!-- 瀑布流推荐房源 -->
+            <div class="section waterfall-section">
+                <div class="section-header">
+                    <h3>推荐房源</h3>
+                    <span class="more" onclick="navigate('/list')">更多房源 ›</span>
+                </div>
+                <div class="waterfall" id="waterfallList">
+                    <!-- JS动态渲染瀑布流卡片 -->
+                </div>
+            </div>
+
+            <!-- 产品入驻入口 -->
+            <div class="settle-entry" onclick="navigate('settle')">
+                <div class="settle-entry-content">
+                    <div class="settle-icon-wrap">
+                        <span class="settle-icon">🏢</span>
+                    </div>
+                    <div class="settle-text">
+                        <h4>产品入驻申请</h4>
+                        <p>公寓/品牌公寓/房东，免费入驻平台</p>
+                    </div>
+                    <span class="settle-arrow">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 房源详情页 ========== -->
+        <div class="page" id="detailPage">
+            <div class="detail-header">
+                <div class="detail-image-slider">
+                    <img src="" alt="房间图片" id="detailImage">
+                    <div class="image-tabs">
+                        <span class="tab active">房间</span>
+                        <span class="tab">小区</span>
+                    </div>
+                </div>
+            </div>
+            <div class="detail-content">
+                <div class="price-banner">
+                    <div class="price-info">
+                        <span class="big-price" id="detailPrice">0</span>元/首月
+                        <span class="original-price" id="detailOriginalPrice">0元/月</span>
+                        <p class="promo-text" id="detailPromo"></p>
+                    </div>
+                    <div class="coupon-btn">
+                        <span>公寓特惠</span>
+                        <span>咨询领券 ›</span>
+                    </div>
+                </div>
+
+                <div class="house-brief">
+                    <div class="brief-item">
+                        <span class="value" id="detailRoom">-</span>
+                        <span class="label" id="detailRentType">-</span>
+                    </div>
+                    <div class="brief-item">
+                        <span class="value" id="detailArea">-</span>
+                        <span class="label">使用面积</span>
+                    </div>
+                    <div class="brief-item">
+                        <span class="value" id="detailDirection">-</span>
+                        <span class="label">朝向</span>
+                    </div>
+                    <div class="brief-item">
+                        <span class="value" id="detailFloor">-</span>
+                        <span class="label">楼层</span>
+                    </div>
+                </div>
+
+                <div class="house-tags-row" id="detailTags"></div>
+
+                <div class="location-card">
+                    <div class="location-info">
+                        <h4 id="detailCommunity">-</h4>
+                        <p id="detailLocation">-</p>
+                    </div>
+                    <span class="location-icon">📍</span>
+                </div>
+
+                <div class="detail-tabs">
+                    <span class="tab">租住简介</span>
+                    <span class="tab active">租住详情</span>
+                    <span class="tab">房屋简介</span>
+                    <span class="tab">小区详情</span>
+                    <span class="tab">推荐房源</span>
+                </div>
+
+                <div class="detail-section">
+                    <h3>租住详情</h3>
+                    <div class="rent-info">
+                        <h4>租期4个月-1年</h4>
+                        <p>可立即入住、可随时看房</p>
+                    </div>
+                    <h4>费用明细</h4>
+                    <table class="price-table">
+                        <tr><th>付款方式</th><th>租金</th><th>服务费</th><th>押金</th></tr>
+                        <tr><td>月付</td><td id="detailMonthly">-</td><td>56元/月</td><td>0元</td></tr>
+                        <tr><td>季付</td><td id="detailQuarterly">-</td><td>52元/月</td><td id="detailDeposit">-</td></tr>
+                    </table>
+                    <button class="consult-btn">咨询租金详情</button>
+                </div>
+
+                <div class="detail-section">
+                    <h3>房源简介</h3>
+                    <div class="facilities">
+                        <div class="facility"><span>❄️</span><span class="check">✓</span>冰箱</div>
+                        <div class="facility"><span>🌀</span><span class="check">✓</span>洗衣机</div>
+                        <div class="facility"><span>🚿</span><span class="check">✓</span>热水器</div>
+                        <div class="facility"><span>❄️</span><span class="check">✓</span>空调</div>
+                        <div class="facility"><span>📶</span><span class="check">✓</span>天然气</div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3 id="detailBuildingName">小区信息</h3>
+                    <div class="building-info">
+                        <div class="info-item">
+                            <img src="https://picsum.photos/seed/building/100/100" alt="小区">
+                            <span id="detailDistrict">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="value">1989-200...</span>
+                            <span class="label">建成</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="value">板楼等</span>
+                            <span class="label">建筑类型</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section verify-section">
+                    <div class="verify-header">
+                        <h3>真实房源 假一赔百</h3>
+                        <span>更多详情 ›</span>
+                    </div>
+                    <p>房源核验码243255</p>
+                    <span class="verify-tag">象滴滴合作公寓</span>
+                </div>
+
+                <div class="detail-section" id="nearbySection">
+                    <h4>附近推荐</h4>
+                    <div class="nearby-houses" id="nearbyHouses"></div>
+                </div>
+            </div>
+
+            <div class="detail-footer">
+                <div class="detail-footer-left">
+                    <div class="footer-icon-btn" id="detailFavBtn">
+                        <span class="icon">🤍</span>
+                        <span class="label">收藏</span>
+                    </div>
+                    <div class="footer-icon-btn phone-btn">
+                        <span class="icon">📞</span>
+                        <span class="label">电话</span>
+                    </div>
+                </div>
+                <button class="consult-coupon-btn">咨询领券</button>
+            </div>
+        </div>
+
+        <!-- ========== 消息页面 ========== -->
+        <div class="page" id="messagePage">
+            <div class="message-list" id="messageList">
+                <!-- JS动态渲染 -->
+            </div>
+        </div>
+
+        <!-- ========== 聊天页面 ========== -->
+        <div class="page" id="chatPage">
+            <div class="chat-content" id="chatContent"></div>
+            <div class="chat-input-area">
+                <span class="voice-btn">🎤</span>
+                <div class="input-box">
+                    <input type="text" id="chatInput" placeholder="请输入消息...">
+                </div>
+                <span class="emoji-btn">😊</span>
+                <span class="add-btn">➕</span>
+            </div>
+        </div>
+
+        <!-- ========== 搜索页面 ========== -->
+        <div class="page" id="searchPage">
+            <div class="sp-body">
+                <div class="sp-search-box">
+                    <span class="sp-search-icon">🔍</span>
+                    <input type="text" id="spInput" placeholder="搜索商圈、小区、地铁站" autofocus>
+                    <span class="sp-clear" id="spClear" style="display:none;">✕</span>
+                    <button class="sp-search-btn" id="spSearchBtn">搜索</button>
+                </div>
+
+                <div class="sp-history" id="spHistory">
+                    <div class="sp-section-head">
+                        <span>搜索历史</span>
+                        <span class="sp-clear-all" id="spClearAll">清空</span>
+                    </div>
+                    <div class="sp-tags" id="spHistoryTags"></div>
+                </div>
+
+                <div class="sp-hot">
+                    <div class="sp-section-head"><span>热门搜索</span></div>
+                    <div class="sp-tags">
+                        <span class="sp-tag" onclick="doSearch('窑岭')">窑岭</span>
+                        <span class="sp-tag" onclick="doSearch('侯家塘')">侯家塘</span>
+                        <span class="sp-tag" onclick="doSearch('东塘')">东塘</span>
+                        <span class="sp-tag" onclick="doSearch('尖山湖')">尖山湖</span>
+                        <span class="sp-tag" onclick="doSearch('地铁口')">地铁口</span>
+                        <span class="sp-tag" onclick="doSearch('独卫')">独卫</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 列表页面 ========== -->
+        <div class="page" id="listPage">
+            <!-- 筛选栏 -->
+            <div class="lp-filter">
+                <div class="lp-filter-item" id="filterArea">
+                    <span>区域</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+                <div class="lp-filter-item" id="filterBiz">
+                    <span>商圈</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+                <div class="lp-filter-item" id="filterMetro">
+                    <span>地铁</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+                <div class="lp-filter-item" id="filterPrice">
+                    <span>价格</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+                <div class="lp-filter-item" id="filterRoom">
+                    <span>户型</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+                <div class="lp-filter-item" id="filterSort">
+                    <span>排序</span>
+                    <span class="lp-filter-arrow">▼</span>
+                </div>
+            </div>
+
+            <!-- 筛选条件标签 -->
+            <div class="lp-filter-tags" id="lpFilterTags" style="display:none;"></div>
+
+            <!-- 结果列表 -->
+            <div class="lp-result-info" id="lpResultInfo"></div>
+            <div class="lp-list" id="lpList"></div>
+            <div class="lp-empty" id="lpEmpty" style="display:none;">
+                <span>😔</span>
+                <p>没有找到符合条件的房源</p>
+                <button onclick="navigate('/search')">重新搜索</button>
+            </div>
+        </div>
+
+        <!-- ========== 个人中心页面 ========== -->
+        <div class="page" id="profilePage">
+            <!-- 已登录状态 -->
+            <div id="profileLoggedIn">
+                <div class="pf-hero">
+                    <div class="pf-user">
+                        <div class="pf-avatar">
+                            <img src="https://picsum.photos/seed/user/150/150" alt="头像">
+                        </div>
+                        <div class="pf-info">
+                            <h3 id="profileNickname">-</h3>
+                            <p>普通会员</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pf-menu">
+                    <div class="pf-menu-item" onclick="navigate('favorites')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的收藏</span>
+                    </div>
+                    <div class="pf-menu-item">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的预约</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('privacy')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">隐私协议</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('about')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">关于象滴滴</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('settle')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">产品入驻申请</span>
+                    </div>
+                    <div class="pf-menu-item pf-menu-logout" id="logoutBtn">
+                        <span class="pf-menu-dot pf-menu-dot-red"></span>
+                        <span class="pf-menu-text pf-menu-text-red">退出登录</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 未登录状态 -->
+            <div id="profileNotLogged" style="display:none;">
+                <div class="pf-hero">
+                    <div class="pf-user" onclick="navigate('login')" style="cursor:pointer;">
+                        <div class="pf-avatar pf-avatar-empty">
+                            <span>👤</span>
+                        </div>
+                        <div class="pf-info">
+                            <h3>点击登录</h3>
+                            <p>登录后享受更多服务</p>
+                        </div>
+                        <span class="pf-arrow">›</span>
+                    </div>
+                </div>
+
+                <div class="pf-menu">
+                    <div class="pf-menu-item" onclick="navigate('favorites')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的收藏</span>
+                    </div>
+                    <div class="pf-menu-item">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的预约</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('privacy')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">隐私协议</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('about')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">关于象滴滴</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('settle')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">产品入驻申请</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 登录页面 ========== -->
+        <div class="page" id="loginPage">
+            <div class="login-container">
+                <div class="login-logo">
+                    <h1>🐘 象滴滴</h1>
+                    <p>品质租房平台</p>
+                </div>
+                <div class="login-wechat">
+                    <div class="wechat-login-btn" id="wechatLoginBtn">
+                        <span class="wechat-icon">💬</span>
+                        <span>微信授权登录</span>
+                    </div>
+                </div>
+                <div class="login-agreement" style="margin-top:32px;">
+                    <label>
+                        <input type="checkbox" id="agreeCheck" checked>
+                        <span>我已阅读并同意</span>
+                        <a href="javascript:void(0)" onclick="navigate('privacy')">《隐私协议》</a>
+                        <span>和</span>
+                        <a href="javascript:void(0)" onclick="navigate('privacy')">《用户协议》</a>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 收藏页面 ========== -->
+        <div class="page" id="favoritesPage">
+            <div class="fav-header">
+                <h3>我的收藏</h3>
+                <span class="fav-count" id="favPageCount">0套</span>
+            </div>
+            <div class="fav-list" id="favList">
+                <!-- JS动态渲染 -->
+            </div>
+            <div class="fav-empty" id="favEmpty" style="display:none;">
+                <span class="empty-icon">💔</span>
+                <p>还没有收藏房源</p>
+                <button class="go-browse-btn" onclick="navigate('home')">去看看</button>
+            </div>
+        </div>
+
+        <!-- ========== 隐私协议页面 ========== -->
+        <div class="page" id="privacyPage">
+            <div class="legal-header">
+                <h3>隐私协议与用户条款</h3>
+                <p class="legal-update">更新日期：2026年5月11日</p>
+            </div>
+            <div class="legal-content">
+                <div class="legal-section">
+                    <h4>一、总则</h4>
+                    <p>欢迎使用象滴滴平台（以下简称"本平台"）。本协议是您与象滴滴之间关于使用象滴滴服务所订立的协议。请您仔细阅读本协议，在确认充分理解并同意后再开始使用。</p>
+                </div>
+                <div class="legal-section">
+                    <h4>二、信息收集</h4>
+                    <p>为向您提供服务，我们将收集以下信息：</p>
+                    <ul>
+                        <li><strong>注册信息</strong>：手机号码、验证码</li>
+                        <li><strong>使用信息</strong>：浏览记录、搜索记录、收藏记录</li>
+                        <li><strong>设备信息</strong>：设备型号、操作系统版本、唯一设备标识符</li>
+                        <li><strong>位置信息</strong>：仅在你授权后获取，用于推荐附近房源</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h4>三、信息使用</h4>
+                    <p>我们收集的信息将用于：</p>
+                    <ul>
+                        <li>提供、维护和改进我们的服务</li>
+                        <li>向您推荐合适的房源信息</li>
+                        <li>处理您的预约看房请求</li>
+                        <li>发送服务通知和优惠信息</li>
+                        <li>保障平台安全，防范欺诈</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h4>四、信息保护</h4>
+                    <p>我们采用行业标准的安全技术和管理措施来保护您的个人信息，包括但不限于数据加密、访问控制、安全审计等。我们不会将您的个人信息出售给第三方。</p>
+                </div>
+                <div class="legal-section">
+                    <h4>五、信息存储</h4>
+                    <p>您的个人信息存储在中华人民共和国境内。我们仅在为您提供服务所必需的期限内保留您的个人信息，超出保留期限后将删除或匿名化处理。</p>
+                </div>
+                <div class="legal-section">
+                    <h4>六、您的权利</h4>
+                    <p>您有权：</p>
+                    <ul>
+                        <li>查询和更正您的个人信息</li>
+                        <li>删除您的个人信息</li>
+                        <li>撤回您的授权同意</li>
+                        <li>注销您的账户</li>
+                    </ul>
+                </div>
+                <div class="legal-section">
+                    <h4>七、免责声明</h4>
+                    <p>本平台展示的房源信息均由第三方发布，象滴滴尽力核实信息真实性，但不对信息的准确性、完整性作出保证。用户应自行判断并承担使用风险。</p>
+                </div>
+                <div class="legal-section">
+                    <h4>八、联系方式</h4>
+                    <p>如有任何问题，请联系我们：</p>
+                    <p>客服电话：400-888-8888</p>
+                    <p>邮箱：privacy@xiangdidi.com</p>
+                    <p>地址：湖南省长沙市</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 关于页面 ========== -->
+        <div class="page" id="aboutPage">
+            <div class="about-container">
+                <div class="about-logo">
+                    <h1>🐘 象滴滴</h1>
+                    <p class="about-slogan">品质租房 · 安心生活</p>
+                    <p class="about-version">版本 1.0.0</p>
+                </div>
+                <div class="about-section">
+                    <div class="menu-list">
+                        <div class="menu-item">
+                            <span class="text">用户协议</span>
+                            <span class="arrow">›</span>
+                            <span class="menu-action" onclick="event.stopPropagation();navigate('privacy')">查看</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="text">隐私协议</span>
+                            <span class="arrow">›</span>
+                            <span class="menu-action" onclick="event.stopPropagation();navigate('privacy')">查看</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="text">资质证照</span>
+                            <span class="arrow">›</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-footer">
+                    <p>© 2026 象滴滴 版权所有</p>
+                    <p>湘ICP备XXXXXXXX号</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 产品入驻申请页面 ========== -->
+        <div class="page" id="settlePage">
+            <div class="settle-hero">
+                <div class="settle-hero-content">
+                    <h2>入驻象滴滴</h2>
+                    <p>免费发布房源，触达海量租客</p>
+                </div>
+            </div>
+
+            <div class="settle-steps">
+                <div class="settle-step">
+                    <div class="step-num">1</div>
+                    <p>填写入驻信息</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="settle-step">
+                    <div class="step-num">2</div>
+                    <p>提交审核</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="settle-step">
+                    <div class="step-num">3</div>
+                    <p>审核通过</p>
+                </div>
+                <div class="step-line"></div>
+                <div class="settle-step">
+                    <div class="step-num">4</div>
+                    <p>发布房源</p>
+                </div>
+            </div>
+
+            <div class="settle-form">
+                <h3>入驻信息</h3>
+
+                <div class="form-group">
+                    <label>入驻类型 <span class="required">*</span></label>
+                    <div class="form-radio-group" id="settleType">
+                        <span class="form-radio active" data-value="apartment">品牌公寓</span>
+                        <span class="form-radio" data-value="landlord">个人房东</span>
+                        <span class="form-radio" data-value="agent">经纪人</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>联系人姓名 <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="settleName" placeholder="请输入联系人姓名">
+                </div>
+
+                <div class="form-group">
+                    <label>联系电话 <span class="required">*</span></label>
+                    <input type="tel" class="form-input" id="settlePhone" placeholder="请输入手机号码" maxlength="11">
+                </div>
+
+                <div class="form-group">
+                    <label>公司/品牌名称</label>
+                    <input type="text" class="form-input" id="settleCompany" placeholder="品牌公寓请填写品牌名称">
+                </div>
+
+                <div class="form-group">
+                    <label>房源所在城市 <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="settleCity" placeholder="如：长沙" value="长沙">
+                </div>
+
+                <div class="form-group">
+                    <label>预计房源数量</label>
+                    <div class="form-radio-group" id="settleCount">
+                        <span class="form-radio" data-value="1-10">1-10套</span>
+                        <span class="form-radio active" data-value="11-50">11-50套</span>
+                        <span class="form-radio" data-value="51-200">51-200套</span>
+                        <span class="form-radio" data-value="200+">200套以上</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>补充说明</label>
+                    <textarea class="form-textarea" id="settleRemark" placeholder="请简要描述您的房源情况，如区域、户型等"></textarea>
+                </div>
+
+                <div class="form-group form-agreement">
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="settleAgree" checked>
+                        <span class="checkbox-custom"></span>
+                        <span>我已阅读并同意<a href="javascript:void(0)" onclick="navigate('privacy')">《入驻协议》</a>和<a href="javascript:void(0)" onclick="navigate('privacy')">《隐私政策》</a></span>
+                    </label>
+                </div>
+
+                <button class="settle-submit-btn" id="settleSubmitBtn">提交入驻申请</button>
+            </div>
+
+            <div class="settle-advantages">
+                <h3>入驻优势</h3>
+                <div class="advantage-grid">
+                    <div class="advantage-item">
+                        <span class="adv-icon">📊</span>
+                        <h4>海量曝光</h4>
+                        <p>覆盖百万租房用户</p>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="adv-icon">⚡</span>
+                        <h4>快速上架</h4>
+                        <p>审核通过即刻展示</p>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="adv-icon">💬</span>
+                        <h4>在线沟通</h4>
+                        <p>即时对接租客需求</p>
+                    </div>
+                    <div class="advantage-item">
+                        <span class="adv-icon">🛡️</span>
+                        <h4>品牌背书</h4>
+                        <p>平台核验真实保障</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 底部Tab栏 -->
+    <div class="tab-bar" id="tabBar">
+        <div class="tab-item active" data-page="home">
+            <span class="icon">🏠</span>
+            <span class="label">首页</span>
+        </div>
+        <div class="tab-item" data-page="message">
+            <span class="icon">💬</span>
+            <span class="label">消息</span>
+            <span class="badge">3</span>
+        </div>
+        <div class="tab-item" data-page="profile">
+            <span class="icon">👤</span>
+            <span class="label">我的</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

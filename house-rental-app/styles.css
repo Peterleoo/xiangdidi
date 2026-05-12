@@ -1,0 +1,894 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* ===== 顶部导航 ===== */
+.wechat-header {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f0 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 12px 0;
+}
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+}
+.nav-left { display: flex; align-items: center; gap: 8px; }
+.back-btn {
+    font-size: 28px;
+    color: #333;
+    cursor: pointer;
+    margin-right: 4px;
+}
+.nav-title { font-size: 18px; font-weight: 700; color: #333; }
+.nav-subtitle { font-size: 12px; color: #666; margin-left: 8px; }
+.nav-right { display: flex; gap: 12px; align-items: center; }
+.more-btn, .close-btn { font-size: 20px; color: #333; cursor: pointer; }
+
+/* 主内容区域 */
+.main-content {
+    margin-top: 60px;
+    margin-bottom: 60px;
+    min-height: calc(100vh - 120px);
+}
+.page { display: none; padding: 0; }
+.page.active { display: block; }
+/* 聊天页需要 flex 布局，优先级覆盖 */
+#chatPage.active { display: flex; }
+
+/* ===== 首页 ===== */
+#homePage { background: #fff; }
+.banner-section {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f0 100%);
+    padding: 20px 16px;
+}
+.banner-content { display: flex; justify-content: space-between; align-items: center; }
+.banner-text h1 { font-size: 24px; font-weight: 800; color: #333; line-height: 1.3; }
+.banner-image { position: relative; }
+.room-preview { position: relative; width: 140px; height: 100px; }
+.room-preview img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.room-preview .badge {
+    position: absolute; top: -8px; right: -10px;
+    background: #333; color: #fff; font-size: 10px;
+    padding: 4px 8px; border-radius: 10px;
+}
+.room-preview .sub-badge {
+    position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%);
+    background: #fff; color: #333; font-size: 10px;
+    padding: 4px 10px; border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* 分类标签 */
+.category-tabs {
+    display: flex; gap: 24px; padding: 16px;
+    background: #fff; overflow-x: auto;
+}
+.category-tabs .tab {
+    font-size: 15px; color: #666; cursor: pointer;
+    white-space: nowrap; position: relative;
+}
+.category-tabs .tab.active { color: #333; font-weight: 700; }
+.category-tabs .tab.active::after {
+    content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 3px; background: #333; border-radius: 2px;
+}
+
+/* 搜索 */
+.search-section {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 16px 16px; background: #fff;
+}
+.location-picker { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 600; color: #333; }
+.location-picker .arrow { font-size: 10px; }
+.search-box {
+    flex: 1; display: flex; align-items: center;
+    background: #f5f5f5; border-radius: 20px; padding: 8px 16px;
+}
+.search-icon { color: #999; margin-right: 8px; }
+.search-box input { border: none; background: transparent; font-size: 14px; outline: none; width: 100%; }
+.search-btn {
+    margin: 0 16px 20px; width: calc(100% - 32px); padding: 14px;
+    background: #333; color: #fff; border: none; border-radius: 8px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+}
+
+/* 独家好房 & 推荐房源 - 瀑布流 */
+.section { padding: 20px 16px; background: #fff; margin-top: 8px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.section-header h3 { font-size: 18px; font-weight: 700; }
+.section-header .more { font-size: 13px; color: #2c5aa0; cursor: pointer; }
+
+/* 瀑布流容器 - 贝壳风格双列错落 */
+.waterfall {
+    column-count: 2;
+    column-gap: 10px;
+}
+.waterfall-card {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+.waterfall-card:active { transform: scale(0.98); }
+.waterfall-card .wf-image {
+    width: 100%;
+    display: block;
+    /* 图片高度不固定，形成错落效果 */
+}
+.waterfall-card .wf-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+.waterfall-card .wf-info {
+    padding: 8px 10px 10px;
+}
+.waterfall-card .wf-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.waterfall-card .wf-layout {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 6px;
+}
+.waterfall-card .wf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+.waterfall-card .wf-tags .wf-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: #f0f5ff;
+    color: #2c5aa0;
+}
+.waterfall-card .wf-tags .wf-tag.orange {
+    background: #fff7ed;
+    color: #e67e22;
+}
+.waterfall-card .wf-tags .wf-tag.green {
+    background: #f0faf0;
+    color: #27ae60;
+}
+.waterfall-card .wf-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.waterfall-card .wf-price {
+    color: #ff4444;
+    font-size: 16px;
+    font-weight: 700;
+}
+.waterfall-card .wf-price small {
+    font-size: 11px;
+    font-weight: 400;
+    color: #999;
+}
+.waterfall-card .wf-location {
+    font-size: 10px;
+    color: #bbb;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 首页入驻入口 */
+.settle-entry {
+    background: #fff;
+    padding: 0 16px;
+    margin-top: 8px;
+}
+.settle-entry-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    cursor: pointer;
+    border-bottom: 1px solid #f5f5f5;
+}
+.settle-icon-wrap {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #2c5aa0, #4a8fd4);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.settle-icon { font-size: 22px; }
+.settle-text { flex: 1; }
+.settle-text h4 { font-size: 15px; font-weight: 600; color: #333; margin-bottom: 2px; }
+.settle-text p { font-size: 12px; color: #999; }
+.settle-arrow { font-size: 20px; color: #ccc; }
+
+/* ===== 房源详情 ===== */
+#detailPage { background: #f5f5f5; padding-bottom: 80px; }
+.detail-header { position: relative; }
+.detail-image-slider { position: relative; }
+.detail-image-slider img { width: 100%; height: 280px; object-fit: cover; }
+.image-tabs { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 8px; }
+.image-tabs .tab { background: rgba(0,0,0,0.5); color: #fff; padding: 6px 16px; border-radius: 16px; font-size: 13px; }
+.image-tabs .tab.active { background: #2c5aa0; }
+.detail-content {
+    background: #fff; border-radius: 16px 16px 0 0;
+    margin-top: -20px; position: relative; padding: 20px 16px;
+}
+.price-banner {
+    background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+    border-radius: 12px; padding: 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #fff; margin-bottom: 20px;
+}
+.price-info .big-price { font-size: 32px; font-weight: 800; }
+.original-price { font-size: 13px; opacity: 0.8; text-decoration: line-through; margin-left: 4px; }
+.promo-text { font-size: 12px; margin-top: 4px; }
+.coupon-btn { text-align: right; font-size: 12px; }
+.coupon-btn span { display: block; }
+.house-brief { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.brief-item { text-align: center; }
+.brief-item .value { display: block; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.brief-item .label { font-size: 12px; color: #999; }
+.house-tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.house-tags-row .tag { font-size: 12px; color: #666; background: #f5f5f5; padding: 6px 12px; border-radius: 4px; }
+.house-tags-row .tag.blue { background: #2c5aa0; color: #fff; }
+.location-card {
+    background: #f8f9fa; border-radius: 12px; padding: 16px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+}
+.location-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.location-info p { font-size: 12px; color: #999; }
+.location-icon { font-size: 24px; color: #2c5aa0; }
+.detail-tabs {
+    display: flex; gap: 20px; overflow-x: auto;
+    padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #eee;
+}
+.detail-tabs .tab { font-size: 14px; color: #666; white-space: nowrap; cursor: pointer; }
+.detail-tabs .tab.active { color: #333; font-weight: 700; position: relative; }
+.detail-tabs .tab.active::after {
+    content: ''; position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
+    width: 20px; height: 3px; background: #2c5aa0; border-radius: 2px;
+}
+.detail-section { padding: 20px 0; border-bottom: 1px solid #f5f5f5; }
+.detail-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.detail-section h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+.rent-info { margin-bottom: 20px; }
+.rent-info h4 { font-size: 15px; font-weight: 600; }
+.rent-info p { font-size: 13px; color: #666; margin-top: 4px; }
+.price-table { width: 100%; font-size: 12px; margin-bottom: 16px; }
+.price-table th, .price-table td { padding: 10px 8px; text-align: left; color: #666; }
+.price-table th { color: #999; font-weight: normal; }
+.price-table .highlight { color: #ff4444; }
+.consult-btn {
+    width: 100%; padding: 12px; background: #f5f5f5; border: none;
+    border-radius: 8px; font-size: 14px; color: #333; cursor: pointer;
+}
+.facilities { display: flex; gap: 24px; flex-wrap: wrap; }
+.facility { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; position: relative; }
+.facility span:first-child { font-size: 24px; }
+.facility .check {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: #52c41a; background: #fff;
+    border-radius: 50%; width: 14px; height: 14px;
+    display: flex; align-items: center; justify-content: center;
+}
+.building-info { display: flex; gap: 20px; }
+.building-info .info-item { text-align: center; }
+.building-info .info-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; margin-bottom: 8px; }
+.building-info .info-item span { font-size: 12px; color: #666; }
+.verify-section { background: #f8f9fa; border-radius: 12px; padding: 16px; }
+.verify-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.verify-header h3 { margin: 0; }
+.verify-header span { font-size: 12px; color: #999; }
+.verify-section p { font-size: 12px; color: #999; margin-bottom: 8px; }
+.verify-tag { font-size: 11px; color: #666; background: #fff; padding: 4px 10px; border-radius: 4px; }
+.nearby-houses { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nearby-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #f0f0f0; }
+.nearby-card .image-wrap { position: relative; }
+.nearby-card img { width: 100%; height: 100px; object-fit: cover; }
+.similar-tag {
+    position: absolute; top: 8px; left: 8px;
+    background: #2c5aa0; color: #fff; font-size: 10px; padding: 4px 8px; border-radius: 4px;
+}
+.nearby-card .location { font-size: 11px; color: #999; padding: 8px 12px 0; }
+.nearby-card h4 { font-size: 13px; font-weight: 600; padding: 4px 12px; margin: 0; }
+.nearby-card .desc { font-size: 11px; color: #999; padding: 0 12px; }
+.nearby-card .price { padding: 8px 12px; }
+.nearby-card .price .red { color: #ff4444; font-size: 16px; font-weight: 700; }
+.nearby-card .tag {
+    font-size: 10px; color: #666; background: #f5f5f5; padding: 2px 6px;
+    border-radius: 4px; margin: 0 0 8px 12px; display: inline-block;
+}
+
+/* 详情底部 */
+.detail-footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #fff; display: flex; align-items: center;
+    padding: 10px 16px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100;
+}
+.detail-footer-left { display: flex; gap: 16px; margin-right: 16px; }
+.footer-icon-btn {
+    display: flex; flex-direction: column; align-items: center; cursor: pointer;
+}
+.footer-icon-btn .icon { font-size: 20px; }
+.footer-icon-btn .label { font-size: 11px; color: #666; }
+.footer-icon-btn.favorited .icon { font-size: 20px; }
+.consult-coupon-btn {
+    flex: 1; padding: 14px; background: #2c5aa0; color: #fff;
+    border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+
+/* ===== 消息 ===== */
+#messagePage { background: #fff; min-height: calc(100vh - 120px); }
+.message-list { padding: 0 16px; }
+.message-item {
+    display: flex; gap: 12px; padding: 16px 0;
+    border-bottom: 1px solid #f5f5f5; cursor: pointer;
+}
+.message-item .avatar { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
+.message-item .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.message-item .avatar.system {
+    background: #ff6b35; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.message-item .avatar .badge {
+    position: absolute; top: -4px; right: -4px;
+    background: #ff4444; color: #fff; font-size: 11px;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+.message-content { flex: 1; }
+.message-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.message-top h4 { font-size: 15px; font-weight: 600; }
+.message-top .time { font-size: 12px; color: #999; }
+.message-text { font-size: 13px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===== 聊天 ===== */
+#chatPage { background: #f5f5f5; flex-direction: column; height: calc(100vh - 120px); }
+.chat-content { flex: 1; overflow-y: auto; padding: 16px; }
+.chat-time { text-align: center; font-size: 12px; color: #999; margin-bottom: 16px; }
+.chat-msg { display: flex; gap: 8px; margin-bottom: 16px; }
+.chat-msg.sent { flex-direction: row-reverse; }
+.chat-msg .avatar { width: 36px; height: 36px; flex-shrink: 0; }
+.chat-msg .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.bubble {
+    max-width: 70%; padding: 12px 16px; border-radius: 16px;
+    font-size: 14px; line-height: 1.5;
+}
+.chat-msg.received .bubble { background: #fff; border-top-left-radius: 4px; }
+.chat-msg.sent .bubble { background: #95ec69; border-top-right-radius: 4px; }
+.house-bubble { padding: 0; overflow: hidden; background: #fff; }
+.house-bubble img { width: 100%; height: 120px; object-fit: cover; }
+.house-bubble-info { padding: 12px; }
+.house-bubble-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.house-bubble-info p { font-size: 12px; color: #666; }
+.house-bubble-info .price { color: #ff4444; font-size: 16px; font-weight: 700; margin-top: 4px; }
+.chat-input-area {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px; background: #f5f5f5; border-top: 1px solid #e0e0e0;
+}
+.voice-btn, .emoji-btn, .add-btn { font-size: 24px; cursor: pointer; }
+.input-box { flex: 1; background: #fff; border-radius: 20px; padding: 8px 16px; }
+.input-box input { width: 100%; border: none; outline: none; font-size: 14px; }
+
+/* ===== 搜索页 ===== */
+#searchPage { background: #fff; min-height: calc(100vh - 120px); }
+.sp-body { padding: 16px; }
+.sp-search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: #f5f5f5; border-radius: 12px; padding: 0 14px; height: 48px;
+}
+.sp-search-icon { font-size: 16px; color: #999; flex-shrink: 0; }
+.sp-search-box input {
+    flex: 1; border: none; background: transparent; font-size: 15px; outline: none;
+}
+.sp-clear {
+    font-size: 16px; color: #ccc; cursor: pointer; flex-shrink: 0;
+    width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+}
+.sp-search-btn {
+    background: #2c5aa0; color: #fff; border: none; border-radius: 8px;
+    padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+    flex-shrink: 0; white-space: nowrap;
+}
+.sp-search-btn:active { opacity: 0.8; }
+
+.sp-section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 24px 0 12px; font-size: 14px; color: #333; font-weight: 600;
+}
+.sp-clear-all { font-size: 13px; color: #999; font-weight: 400; cursor: pointer; }
+.sp-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-tag {
+    background: #f5f5f5; color: #333; padding: 8px 16px; border-radius: 20px;
+    font-size: 13px; cursor: pointer; transition: background 0.15s;
+}
+.sp-tag:active { background: #e0e0e0; }
+
+/* ===== 列表页 ===== */
+#listPage { background: #f5f5f5; min-height: calc(100vh - 120px); }
+
+/* 筛选栏 */
+.lp-filter {
+    display: flex; background: #fff; border-bottom: 1px solid #f0f0f0;
+    position: sticky; top: 60px; z-index: 50;
+}
+.lp-filter-item {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    gap: 4px; padding: 14px 0; font-size: 14px; color: #333;
+    cursor: pointer; position: relative; transition: color 0.15s;
+}
+.lp-filter-item.active { color: #2c5aa0; font-weight: 600; }
+.lp-filter-item:active { opacity: 0.6; }
+.lp-filter-arrow { font-size: 10px; color: #999; }
+.lp-filter-item.active .lp-filter-arrow { color: #2c5aa0; }
+
+/* 筛选下拉面板 */
+.lp-dropdown {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    z-index: 60; display: none;
+}
+.lp-dropdown.show { display: block; }
+.lp-dropdown-item {
+    padding: 14px 20px; font-size: 14px; color: #333;
+    cursor: pointer; border-bottom: 1px solid #f5f5f5;
+}
+.lp-dropdown-item:last-child { border-bottom: none; }
+.lp-dropdown-item:active, .lp-dropdown-item.active { color: #2c5aa0; background: #f8fafd; }
+
+/* 地铁线路二级菜单 */
+.lp-metro-line { border-bottom: 1px solid #f0f0f0; }
+.lp-metro-line-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; font-size: 14px; color: #333; cursor: pointer;
+}
+.lp-metro-line-head:active { background: #f5f5f5; }
+.lp-metro-arrow { color: #999; font-size: 16px; }
+.lp-metro-stations { background: #f9f9f9; }
+.lp-station { padding-left: 32px; font-size: 13px; color: #666; }
+
+/* 已选筛选标签 */
+.lp-filter-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 10px 16px; background: #fff;
+}
+.lp-filter-tag {
+    display: flex; align-items: center; gap: 4px;
+    background: #e8f0fe; color: #2c5aa0; padding: 4px 10px;
+    border-radius: 14px; font-size: 12px; cursor: pointer;
+}
+.lp-filter-tag .remove { font-size: 14px; }
+
+/* 结果信息 */
+.lp-result-info {
+    padding: 12px 16px 4px; font-size: 13px; color: #999;
+}
+
+/* 列表 */
+.lp-list { padding: 8px 16px; }
+.lp-card {
+    display: flex; gap: 12px; background: #fff; border-radius: 12px;
+    padding: 12px; margin-bottom: 10px; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.lp-card:active { background: #fafafa; }
+.lp-card-img {
+    width: 120px; height: 90px; border-radius: 8px;
+    overflow: hidden; flex-shrink: 0;
+}
+.lp-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.lp-card-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.lp-card-info h4 { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px; }
+.lp-card-info .lp-card-desc { font-size: 12px; color: #999; margin-bottom: 6px; }
+.lp-card-info .lp-card-tags { display: flex; gap: 6px; margin-bottom: 6px; }
+.lp-card-info .lp-card-tags span {
+    font-size: 11px; color: #666; background: #f5f5f5; padding: 2px 6px; border-radius: 3px;
+}
+.lp-card-info .lp-card-bottom { display: flex; justify-content: space-between; align-items: baseline; }
+.lp-card-info .lp-card-price { color: #ff4444; font-size: 18px; font-weight: 700; }
+.lp-card-info .lp-card-price small { font-size: 12px; font-weight: 400; color: #999; }
+.lp-card-info .lp-card-promo { font-size: 11px; color: #ff6b35; }
+
+/* 空状态 */
+.lp-empty {
+    text-align: center; padding: 80px 20px;
+}
+.lp-empty span { font-size: 48px; display: block; margin-bottom: 16px; }
+.lp-empty p { color: #999; font-size: 14px; margin-bottom: 24px; }
+.lp-empty button {
+    padding: 10px 28px; background: #2c5aa0; color: #fff;
+    border: none; border-radius: 20px; font-size: 14px; cursor: pointer;
+}
+
+/* ===== 个人中心 ===== */
+#profilePage { background: #f5f5f5; min-height: calc(100vh - 120px); padding-bottom: 20px; }
+
+/* 顶部用户区 - 与首页banner同风格 */
+.pf-hero {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f0 100%);
+    padding: 28px 20px 24px;
+}
+.pf-user {
+    display: flex; align-items: center; gap: 16px;
+}
+.pf-avatar {
+    width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.6); flex-shrink: 0;
+}
+.pf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pf-avatar-empty {
+    background: rgba(255,255,255,0.5); display: flex;
+    align-items: center; justify-content: center;
+}
+.pf-avatar-empty span { font-size: 30px; }
+.pf-info { flex: 1; }
+.pf-info h3 { font-size: 18px; font-weight: 700; color: #333; margin-bottom: 4px; }
+.pf-info p { font-size: 13px; color: #666; }
+.pf-arrow { font-size: 22px; color: #999; }
+
+/* 菜单列表 - 渐变过渡到白灰 */
+.pf-menu {
+    background: linear-gradient(180deg, #d4e9f0 0%, #eaeef1 40%, #f5f5f5 100%);
+    padding: 8px 20px 32px;
+}
+.pf-menu-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 0; cursor: pointer;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: opacity 0.15s;
+}
+.pf-menu-item:last-child { border-bottom: none; }
+.pf-menu-item:active { opacity: 0.5; }
+.pf-menu-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #2c5aa0; flex-shrink: 0;
+}
+.pf-menu-dot-red { background: #ff4444; }
+.pf-menu-text {
+    font-size: 15px; color: #333; font-weight: 400;
+}
+.pf-menu-text-red { color: #ff4444; }
+.pf-menu-logout { margin-top: 8px; }
+
+/* ===== 登录页 ===== */
+#loginPage { background: #fff; min-height: calc(100vh - 150px); }
+.login-container { padding: 60px 24px; }
+.login-logo { text-align: center; margin-bottom: 60px; }
+.login-logo h1 { font-size: 32px; margin-bottom: 8px; }
+.login-logo p { color: #999; font-size: 14px; }
+.login-wechat { display: flex; justify-content: center; }
+.wechat-login-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: #07c160; color: #fff; border: none;
+    padding: 16px 48px; border-radius: 12px;
+    font-size: 17px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(7, 193, 96, 0.3);
+}
+.wechat-login-btn:active { opacity: 0.85; }
+.wechat-icon { font-size: 24px; }
+.login-agreement {
+    text-align: center; font-size: 12px; color: #999;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.login-agreement label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.login-agreement input[type="checkbox"] { width: 14px; height: 14px; }
+.login-agreement a { color: #2c5aa0; text-decoration: none; }
+
+/* ===== 收藏页 ===== */
+#favoritesPage { background: #f5f5f5; min-height: calc(100vh - 150px); }
+.fav-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px; background: #fff; border-bottom: 1px solid #f0f0f0;
+}
+.fav-header h3 { font-size: 18px; font-weight: 700; }
+.fav-count { font-size: 14px; color: #999; }
+.fav-list { padding: 12px 16px; }
+.fav-card {
+    display: flex; gap: 12px; background: #fff; border-radius: 12px;
+    padding: 12px; margin-bottom: 12px; cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.fav-card .fav-image { width: 100px; height: 80px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.fav-card .fav-image img { width: 100%; height: 100%; object-fit: cover; }
+.fav-card .fav-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.fav-card .fav-info h4 { font-size: 14px; font-weight: 600; }
+.fav-card .fav-info .fav-detail { font-size: 12px; color: #999; }
+.fav-card .fav-info .fav-price { font-size: 12px; color: #666; }
+.fav-card .fav-info .fav-price .red { color: #ff4444; font-size: 16px; font-weight: 700; }
+.fav-card .fav-remove {
+    display: flex; align-items: flex-start; cursor: pointer;
+    font-size: 18px; color: #ccc; padding: 4px;
+}
+.fav-card .fav-remove:hover { color: #ff4444; }
+.fav-empty {
+    text-align: center; padding: 80px 20px;
+}
+.fav-empty .empty-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+.fav-empty p { color: #999; font-size: 14px; margin-bottom: 24px; }
+.go-browse-btn {
+    padding: 12px 32px; background: #2c5aa0; color: #fff;
+    border: none; border-radius: 20px; font-size: 14px; cursor: pointer;
+}
+
+/* ===== 隐私协议 ===== */
+#privacyPage { background: #fff; min-height: calc(100vh - 150px); }
+.legal-header { padding: 20px 16px; border-bottom: 1px solid #f0f0f0; }
+.legal-header h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.legal-update { font-size: 12px; color: #999; }
+.legal-content { padding: 20px 16px; }
+.legal-section { margin-bottom: 24px; }
+.legal-section h4 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #333; }
+.legal-section p { font-size: 14px; color: #666; line-height: 1.8; margin-bottom: 8px; }
+.legal-section ul { padding-left: 20px; }
+.legal-section li { font-size: 14px; color: #666; line-height: 1.8; margin-bottom: 4px; }
+
+/* ===== 关于页 ===== */
+#aboutPage { background: #f5f5f5; min-height: calc(100vh - 150px); }
+.about-container { padding-bottom: 20px; }
+.about-logo { text-align: center; padding: 40px 16px 30px; background: #fff; }
+.about-logo h1 { font-size: 28px; margin-bottom: 8px; }
+.about-slogan { color: #666; font-size: 14px; margin-bottom: 4px; }
+.about-version { color: #999; font-size: 12px; }
+.about-section { margin-top: 12px; }
+.about-footer { text-align: center; padding: 30px 16px; }
+.about-footer p { font-size: 12px; color: #999; margin-bottom: 4px; }
+
+/* ===== 底部Tab ===== */
+.tab-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #fff; display: flex; justify-content: space-around;
+    padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 1000;
+}
+.tab-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 4px; cursor: pointer; position: relative; padding: 4px 20px;
+}
+.tab-item .icon { font-size: 22px; }
+.tab-item .label { font-size: 11px; color: #999; }
+.tab-item.active .label { color: #333; font-weight: 600; }
+.tab-item .badge {
+    position: absolute; top: 0; right: 10px;
+    background: #ff4444; color: #fff; font-size: 10px;
+    width: 16px; height: 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* ===== Toast ===== */
+.toast {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.8); color: #fff;
+    padding: 12px 24px; border-radius: 8px;
+    font-size: 14px; z-index: 10000;
+    animation: toastIn 0.3s ease;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes toastOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 375px) {
+    .waterfall { column-gap: 8px; }
+    .waterfall-card { margin-bottom: 8px; }
+    .waterfall-card .wf-info { padding: 6px 8px 8px; }
+    .banner-text h1 { font-size: 20px; }
+}
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ===== 产品入驻申请页 ===== */
+#settlePage { background: #f5f5f5; min-height: calc(100vh - 120px); padding-bottom: 30px; }
+
+.settle-hero {
+    background: linear-gradient(135deg, #2c5aa0 0%, #4a8fd4 100%);
+    padding: 32px 20px 28px;
+    text-align: center;
+    color: #fff;
+}
+.settle-hero h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.settle-hero p { font-size: 14px; opacity: 0.85; }
+
+/* 入驻流程步骤 */
+.settle-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background: #fff;
+    margin-top: 8px;
+}
+.settle-step { text-align: center; flex-shrink: 0; }
+.step-num {
+    width: 28px; height: 28px;
+    background: #2c5aa0; color: #fff;
+    border-radius: 50%; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 6px;
+}
+.settle-step p { font-size: 11px; color: #666; white-space: nowrap; }
+.step-line {
+    width: 24px; height: 2px;
+    background: #d4e9f0;
+    margin: 0 6px;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+}
+
+/* 入驻表单 */
+.settle-form {
+    background: #fff;
+    margin-top: 8px;
+    padding: 20px 16px;
+}
+.settle-form h3 {
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+.form-group .required { color: #ff4444; }
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+}
+.form-input:focus {
+    border-color: #2c5aa0;
+    background: #fff;
+}
+.form-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: border-color 0.2s;
+}
+.form-textarea:focus {
+    border-color: #2c5aa0;
+    background: #fff;
+}
+
+/* 单选标签组 */
+.form-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.form-radio {
+    padding: 8px 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fafafa;
+}
+.form-radio:active { opacity: 0.7; }
+.form-radio.active {
+    border-color: #2c5aa0;
+    color: #2c5aa0;
+    background: #f0f5ff;
+    font-weight: 500;
+}
+
+/* 复选框 */
+.form-agreement { margin-bottom: 24px; }
+.form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: #999;
+    cursor: pointer;
+}
+.form-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    accent-color: #2c5aa0;
+    flex-shrink: 0;
+}
+.form-checkbox a {
+    color: #2c5aa0;
+    text-decoration: none;
+}
+
+/* 提交按钮 */
+.settle-submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2c5aa0, #4a8fd4);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+.settle-submit-btn:active { opacity: 0.85; }
+
+/* 入驻优势 */
+.settle-advantages {
+    background: #fff;
+    margin-top: 8px;
+    padding: 20px 16px;
+}
+.settle-advantages h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+.advantage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.advantage-item {
+    text-align: center;
+    padding: 16px 8px;
+    background: #f8fafd;
+    border-radius: 8px;
+}
+.adv-icon { font-size: 28px; display: block; margin-bottom: 8px; }
+.advantage-item h4 { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px; }
+.advantage-item p { font-size: 12px; color: #999; }
