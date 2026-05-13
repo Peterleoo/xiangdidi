@@ -551,6 +551,9 @@
                                                                 <div class="dropdown-item" onclick="selectAddrOption(this,'502')">502</div>
                                                             </div>
                                                         </div>
+                                                        <button type="button" class="btn btn-sm btn-outline addr-apply-btn" onclick="addAddress()" title="地址申请">
+                                                            <i class="fas fa-plus"></i> 地址申请
+                                                        </button>
                                                     </div>
                                                 </div>
                                                 <div class="detail-col" style="width:10%">
@@ -1153,7 +1156,7 @@
                     <div class="info-box">
                         <i class="fas fa-info-circle"></i>
                         <div>
-                            <strong>推荐方案：</strong>引导使用"VR象视"等第三方VR服务，商家自行拍摄并添加VR链接至房源详情页，平台仅做链接展示。
+                            在VR管理中可开启和关闭VR在小程序上展示。
                         </div>
                     </div>
 
@@ -1328,20 +1331,13 @@
                         </div>
                     </div>
                     
-                    <div class="info-box warning">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <div>
-                            <strong>备注：</strong>地址管理是否与楼盘字典系统的地址申请打通，需进一步确认方案。
-                        </div>
-                    </div>
-
                     <div class="table-container">
                         <table class="data-table">
                             <thead>
                                 <tr>
                                     <th>地址ID</th>
-                                    <th>省市区</th>
-                                    <th>街道/小区</th>
+                                    <th>省市</th>
+                                    <th>小区</th>
                                     <th>楼栋</th>
                                     <th>单元</th>
                                     <th>门牌号</th>
@@ -1352,39 +1348,38 @@
                             <tbody>
                                 <tr>
                                     <td>ADR001</td>
-                                    <td>北京市朝阳区</td>
-                                    <td>望京街道/望京花园</td>
+                                    <td>北京市</td>
+                                    <td>望京花园</td>
                                     <td>1号楼</td>
                                     <td>1单元</td>
                                     <td>101</td>
                                     <td><span class="status-badge online">已通过</span></td>
                                     <td class="action-cell">
-                                        <button class="btn-icon" title="使用" onclick="editAddress(1)"><i class="fas fa-check"></i></button>
+                                        <button class="btn-icon" title="查看详情" onclick="editAddress(1)"><i class="fas fa-eye"></i></button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ADR002</td>
-                                    <td>北京市海淀区</td>
-                                    <td>中关村街道/中关村软件园</td>
+                                    <td>北京市</td>
+                                    <td>中关村软件园</td>
                                     <td>2号楼</td>
                                     <td>-</td>
                                     <td>502</td>
                                     <td><span class="status-badge pending">待审核</span></td>
                                     <td class="action-cell">
-                                        <button class="btn-icon" title="查看" onclick="editAddress(2)"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon" title="查看详情" onclick="editAddress(2)"><i class="fas fa-eye"></i></button>
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>ADR003</td>
-                                    <td>上海市浦东新区</td>
-                                    <td>陆家嘴街道/陆家嘴金融中心</td>
+                                    <td>上海市</td>
+                                    <td>陆家嘴金融中心</td>
                                     <td>A座</td>
                                     <td>-</td>
                                     <td>1801</td>
                                     <td><span class="status-badge problem">已驳回</span></td>
                                     <td class="action-cell">
-                                        <button class="btn-icon" title="查看原因" onclick="viewProblemDetail(3)"><i class="fas fa-comment"></i></button>
-                                        <button class="btn-icon" title="重新提交" onclick="resubmitAddress(3)"><i class="fas fa-redo"></i></button>
+                                        <button class="btn-icon" title="查看详情" onclick="editAddress(3)"><i class="fas fa-eye"></i></button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -1459,7 +1454,7 @@
                                     <td><span class="status-badge completed">已处理</span></td>
                                     <td>2025-04-25</td>
                                     <td class="action-cell">
-                                        <button class="btn-icon" title="查看" onclick="viewProblemDetail(3)"><i class="fas fa-eye"></i></button>
+                                        <button class="btn btn-sm btn-primary" onclick="fixProblemHouse(3)">立即修改</button>
                                     </td>
                                 </tr>
                             </tbody>
@@ -1953,9 +1948,10 @@
                         <h2>优惠券管理</h2>
                         <div class="page-actions">
                             <select class="filter-select" id="couponTypeFilter">
-                                <option value="">全部类型</option>
-                                <option value="platform">平台类</option>
-                                <option value="merchant">商家自建</option>
+                                <option value="">全部归属</option>
+                                <option value="platform_b">平台类（B端）</option>
+                                <option value="platform_c">平台类（C端）</option>
+                                <option value="merchant">商家类</option>
                             </select>
                             <select class="filter-select" id="couponStatusFilter">
                                 <option value="">全部状态</option>
@@ -2007,14 +2003,11 @@
                             <thead>
                                 <tr>
                                     <th>优惠券名称</th>
-                                    <th>类型</th>
+                                    <th>优惠券归属</th>
+                                    <th>优惠券类型</th>
                                     <th>优惠内容</th>
-                                    <th>使用条件</th>
                                     <th>有效期</th>
-                                    <th>发放总量</th>
                                     <th>已领取</th>
-                                    <th>已使用</th>
-                                    <th>使用率</th>
                                     <th>状态</th>
                                     <th>使用范围</th>
                                     <th>操作</th>

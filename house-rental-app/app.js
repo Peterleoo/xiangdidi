@@ -1,5 +1,5 @@
 /**
- * 象滴滴 - 品质租房平台
+ * 象滴滴
  * 
  * 路由表 (hash-based，方便 ngrok 映射不同端口):
  *   #/home        首页
@@ -9,6 +9,7 @@
  *   #/profile     个人中心
  *   #/login       登录
  *   #/favorites   我的收藏
+ *   #/coupons     我的优惠券
  *   #/privacy     隐私协议
  *   #/about       关于
  *   #/settle      产品入驻申请
@@ -29,6 +30,7 @@ const API_CONFIG = {
         houses:     '/houses',           // GET ?cat=&keyword=
         houseDetail: '/houses/',         // GET :id
         favorites:  '/favorites',        // GET / POST / DELETE
+        coupons:    '/coupons',          // GET / POST claim coupon
         chatList:   '/chat/list',        // GET
         chatMsg:    '/chat/messages/',   // GET :id
         chatSend:   '/chat/send',        // POST { to, text }
@@ -62,92 +64,142 @@ const houseData = [
     {
         id: 1, title: '远东公寓 5室1厅', price: 550, originalPrice: 650,
         room: '5室1厅', area: '20㎡', direction: '北', floor: '高/32层',
-        image: 'https://picsum.photos/seed/room1/400/300',
-        imageHeight: 300,
-        location: '距6号线-窑岭湘雅二医院站68m',
-        community: '远东公寓', district: '窑岭<br>雨花',
+        image: 'https://picsum.photos/seed/room1/400/280',
+        location: '6号线窑岭湘雅二医院站',
+        community: '远东公寓',
+        district: '芙蓉区',
         tags: ['有电梯', '可月租'], tagStyles: ['', 'green'],
         promo: '租金首月减100元',
-        cat: 'share', monthly: '700元/月 <span class="highlight">首月600元</span>',
-        quarterly: '650元/月 <span class="highlight">首月550元</span>', deposit: '650元'
+        cat: 'apartment', monthly: '700元/月', quarterly: '650元/月', deposit: '650元'
     },
     {
-        id: 2, title: '顶湘品牌公寓·1居', price: 998, originalPrice: 999,
+        id: 2, title: '顶湘品牌公寓 精装一居', price: 998, originalPrice: 999,
         room: '1室1厅', area: '35㎡', direction: '南', floor: '中/18层',
-        image: 'https://picsum.photos/seed/room2/400/500',
-        imageHeight: 500,
+        image: 'https://picsum.photos/seed/room2/400/320',
         location: '尖山湖',
-        community: '顶湘品牌公寓', district: '尖山湖<br>岳麓',
+        community: '顶湘品牌公寓',
+        district: '岳麓区',
         tags: ['精装修', '近地铁'], tagStyles: ['orange', ''],
-        promo: '',
-        cat: 'whole', monthly: '999元/月 <span class="highlight">首月998元</span>',
-        quarterly: '950元/月 <span class="highlight">首月948元</span>', deposit: '950元'
+        promo: '新上架',
+        cat: 'apartment', monthly: '999元/月', quarterly: '950元/月', deposit: '950元'
     },
     {
         id: 3, title: '建设医院宿舍 1室0厅', price: 680, originalPrice: 700,
         room: '1室0厅', area: '28㎡', direction: '南', floor: '低/6层',
-        image: 'https://picsum.photos/seed/room3/400/350',
-        imageHeight: 350,
-        location: '距1号线-侯家塘站1km',
-        community: '建设医院宿舍', district: '侯家塘<br>天心',
+        image: 'https://picsum.photos/seed/room3/400/250',
+        location: '1号线侯家塘站',
+        community: '建设医院宿舍',
+        district: '天心区',
         tags: ['近地铁'], tagStyles: [''],
         promo: '',
-        cat: 'whole', monthly: '680元/月', quarterly: '650元/月', deposit: '650元'
+        cat: 'residence', monthly: '680元/月', quarterly: '650元/月', deposit: '650元'
     },
     {
-        id: 4, title: '亚华香舍花都 5居室 南卧', price: 560, originalPrice: 600,
+        id: 4, title: '亚华香舍花都 南卧单间', price: 560, originalPrice: 600,
         room: '5室1厅', area: '20㎡', direction: '南', floor: '低/28层',
-        image: 'https://picsum.photos/seed/room4/400/280',
-        imageHeight: 280,
-        location: '雨花·东塘',
-        community: '亚华香舍花都', district: '东塘<br>雨花',
+        image: 'https://picsum.photos/seed/room4/400/300',
+        location: '东塘商圈',
+        community: '亚华香舍花都',
+        district: '雨花区',
         tags: ['可月付'], tagStyles: ['green'],
         promo: '',
-        cat: 'share', monthly: '560元/月', quarterly: '540元/月', deposit: '540元'
+        cat: 'garden', monthly: '560元/月', quarterly: '540元/月', deposit: '540元'
     },
     {
-        id: 5, title: '阳光100城市广场 精装一居', price: 1200, originalPrice: 1350,
+        id: 5, title: '阳光100城市广场', price: 1200, originalPrice: 1350,
         room: '1室1厅', area: '42㎡', direction: '东南', floor: '高/25层',
-        image: 'https://picsum.photos/seed/room5/400/320',
-        imageHeight: 320,
-        location: '岳麓·梅溪湖',
-        community: '阳光100城市广场', district: '梅溪湖<br>岳麓',
+        image: 'https://picsum.photos/seed/room5/400/260',
+        location: '梅溪湖商圈',
+        community: '阳光100城市广场',
+        district: '岳麓区',
         tags: ['精装修', '近地铁', '有电梯'], tagStyles: ['orange', '', ''],
         promo: '新上架立减150元',
-        cat: 'whole', monthly: '1200元/月', quarterly: '1150元/月', deposit: '1200元'
+        cat: 'residence', monthly: '1200元/月', quarterly: '1150元/月', deposit: '1200元'
     },
     {
         id: 6, title: '八方小区 合租单间', price: 480, originalPrice: 550,
         room: '3室1厅', area: '15㎡', direction: '东', floor: '中/12层',
-        image: 'https://picsum.photos/seed/room6/400/450',
-        imageHeight: 450,
-        location: '岳麓·市政府',
-        community: '八方小区', district: '市政府<br>岳麓',
+        image: 'https://picsum.photos/seed/room6/400/340',
+        location: '市政府商圈',
+        community: '八方小区',
+        district: '岳麓区',
         tags: ['可月付', '近地铁'], tagStyles: ['green', ''],
         promo: '',
-        cat: 'share', monthly: '480元/月', quarterly: '460元/月', deposit: '460元'
+        cat: 'villa', monthly: '480元/月', quarterly: '460元/月', deposit: '460元'
     },
     {
         id: 7, title: '保利花园 品质两居', price: 1580, originalPrice: 1680,
         room: '2室1厅', area: '55㎡', direction: '南', floor: '中/20层',
-        image: 'https://picsum.photos/seed/room7/400/380',
-        imageHeight: 380,
-        location: '天心·五一广场',
-        community: '保利花园', district: '五一广场<br>天心',
+        image: 'https://picsum.photos/seed/room7/400/280',
+        location: '五一广场商圈',
+        community: '保利花园',
+        district: '芙蓉区',
         tags: ['精装修', '有电梯', '近地铁'], tagStyles: ['orange', '', ''],
         promo: '押一付一',
-        cat: 'whole', monthly: '1580元/月', quarterly: '1500元/月', deposit: '1580元'
+        cat: 'flat', monthly: '1580元/月', quarterly: '1500元/月', deposit: '1580元'
     },
     {
         id: 8, title: '湘江世纪城 江景单间', price: 720, originalPrice: 800,
         room: '1室0厅', area: '22㎡', direction: '西', floor: '高/30层',
-        image: 'https://picsum.photos/seed/room8/400/260',
-        imageHeight: 260,
-        location: '开福·湘江世纪城',
-        community: '湘江世纪城', district: '湘江世纪城<br>开福',
+        image: 'https://picsum.photos/seed/room8/400/310',
+        location: '湘江世纪城',
+        community: '湘江世纪城',
+        district: '开福区',
         tags: ['江景房', '有电梯'], tagStyles: ['orange', ''],
         promo: '首月减80元',
-        cat: 'whole', monthly: '720元/月', quarterly: '680元/月', deposit: '720元'
+        cat: 'flat', monthly: '720元/月', quarterly: '680元/月', deposit: '720元'
+    }
+];
+
+// 优惠券数据（映射后台优惠券管理字段，后端就绪后从 /api/coupons 拉取）
+const couponData = [
+    {
+        id: 2,
+        name: '新人首租立减500',
+        type: 'platform_c',
+        serviceType: 'first_month_rent',
+        discountType: 'amount',
+        discountValue: 500,
+        discount: '满2000减500元',
+        condition: '首租用户可用',
+        valid: '2026年05月01日 至 2026年12月31日',
+        total: 500,
+        claimed: 156,
+        status: 'active',
+        scopeType: 'all',
+        relatedHouses: []
+    },
+    {
+        id: 5,
+        name: '月租9折优惠券',
+        type: 'platform_c',
+        serviceType: 'monthly_rent',
+        discountType: 'discount',
+        discountValue: 9,
+        discount: '月租9折',
+        condition: '满1000元可用',
+        valid: '2026年06月01日 至 2026年08月31日',
+        total: 500,
+        claimed: 156,
+        status: 'active',
+        scopeType: 'houses',
+        relatedHouses: [1, 2, 5]
+    },
+    {
+        id: 3,
+        name: '品牌公寓专属8折券',
+        type: 'merchant',
+        serviceType: 'monthly_rent',
+        discountType: 'discount',
+        discountValue: 8,
+        discount: '月租8折',
+        condition: '指定商家房源可用',
+        valid: '2026年05月01日 至 2026年07月31日',
+        total: 200,
+        claimed: 120,
+        status: 'active',
+        scopeType: 'houses',
+        relatedHouses: [1, 4]
     }
 ];
 
@@ -203,6 +255,20 @@ let currentChatId = null;
 let currentDetailId = null;
 let countdownTimer = null;
 
+const categoryLabels = {
+    all: '全部',
+    apartment: '公寓',
+    residence: '住宅',
+    flat: '大平层',
+    garden: '洋房',
+    villa: '别墅'
+};
+
+const cityData = {
+    hot: ['长沙', '武汉', '广州', '深圳', '杭州', '成都'],
+    all: ['长沙', '武汉', '广州', '深圳', '杭州', '成都', '上海', '北京', '南京', '重庆', '西安', '郑州']
+};
+
 // 收藏管理（localStorage 持久化）
 function getFavorites() {
     try { return JSON.parse(localStorage.getItem('xdd_favs') || '[]'); }
@@ -242,6 +308,56 @@ function updateFavUI() {
     }
 }
 
+// 优惠券管理（localStorage 持久化）
+function getClaimedCoupons() {
+    try { return JSON.parse(localStorage.getItem('xdd_coupons') || '[]'); }
+    catch { return []; }
+}
+function saveClaimedCoupons(list) {
+    localStorage.setItem('xdd_coupons', JSON.stringify(list));
+}
+function isCouponClaimed(id) {
+    return getClaimedCoupons().some(item => item.couponId === id);
+}
+function getCouponsForHouse(houseId) {
+    return couponData.filter(coupon => {
+        if (coupon.status !== 'active') return false;
+        if (coupon.type !== 'platform_c' && coupon.type !== 'merchant') return false;
+        if (coupon.scopeType === 'all') return true;
+        return (coupon.relatedHouses || []).includes(houseId);
+    });
+}
+function claimCoupon(couponId, houseId) {
+    const coupon = couponData.find(item => item.id === couponId);
+    if (!coupon) return;
+    if (!isLoggedIn()) {
+        showToast('请先登录后领券');
+        setTimeout(() => navigate('/login'), 500);
+        return;
+    }
+    if (isCouponClaimed(couponId)) {
+        showToast('已领取，可在我的优惠券查看');
+        return;
+    }
+    const list = getClaimedCoupons();
+    list.unshift({
+        couponId,
+        houseId,
+        status: 'unused',
+        claimedAt: new Date().toISOString()
+    });
+    saveClaimedCoupons(list);
+    showToast('领取成功');
+    updateCouponUI();
+}
+function updateCouponUI() {
+    const count = getClaimedCoupons().length;
+    document.querySelectorAll('[data-coupon-count]').forEach(el => {
+        el.textContent = count + '张';
+    });
+    if (currentDetailId) renderDetailCoupons(currentDetailId);
+}
+
 // 登录状态
 function isLoggedIn() {
     return !!localStorage.getItem('xdd_user');
@@ -271,14 +387,36 @@ function navigate(path) {
     location.hash = path;
 }
 
+function getCurrentCity() {
+    return localStorage.getItem('xdd_city') || '长沙';
+}
+
+function updateCityUI() {
+    const city = getCurrentCity();
+    document.querySelectorAll('#currentCity').forEach(el => {
+        el.textContent = city;
+    });
+    const cityPageCurrent = document.getElementById('cityPageCurrent');
+    if (cityPageCurrent) cityPageCurrent.textContent = city;
+}
+
+function selectCity(city) {
+    localStorage.setItem('xdd_city', city);
+    updateCityUI();
+    showToast('已切换到' + city);
+    setTimeout(() => history.back(), 300);
+}
+
 function route() {
     const hash = getHash();
     const parts = hash.split('/').filter(Boolean);
-    const routeName = parts[0] || 'home';
+    const routeName = (parts[0] || 'home').split('?')[0];
     const param = parts[1] || null;
 
     // 隐藏所有页面
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.body.classList.toggle('home-route', routeName === 'home');
+    document.body.classList.toggle('city-enabled', routeName === 'home' || routeName === 'list');
 
     // 隐藏/显示底部Tab和详情footer
     const tabBar = document.getElementById('tabBar');
@@ -290,9 +428,10 @@ function route() {
     switch (routeName) {
         case 'home':
             showPage('homePage');
-            updateNav('象滴滴', '品质租房平台', false);
+            updateNav('象滴滴', '', false);
             setActiveTab('home');
-            renderHomeList();
+            setActiveHomeCategory('all');
+            renderHomeList('all');
             break;
 
         case 'search':
@@ -308,6 +447,13 @@ function route() {
             updateNav('房源列表', '', true);
             tabBar.style.display = 'none';
             renderList();
+            break;
+
+        case 'city':
+            showPage('cityPage');
+            updateNav('切换城市', '', true);
+            tabBar.style.display = 'none';
+            renderCityPage();
             break;
 
         case 'detail':
@@ -352,6 +498,13 @@ function route() {
             renderFavorites();
             break;
 
+        case 'coupons':
+            showPage('couponsPage');
+            updateNav('我的优惠券', '', true);
+            tabBar.style.display = 'none';
+            renderMyCoupons();
+            break;
+
         case 'privacy':
             showPage('privacyPage');
             updateNav('隐私协议', '', true);
@@ -373,11 +526,14 @@ function route() {
 
         default:
             showPage('homePage');
-            updateNav('象滴滴', '品质租房平台', false);
+            updateNav('象滴滴', '', false);
             setActiveTab('home');
+            setActiveHomeCategory('all');
+            renderHomeList('all');
     }
 
     currentPage = routeName;
+    updateCityUI();
     window.scrollTo(0, 0);
 }
 
@@ -394,6 +550,23 @@ function updateNav(title, subtitle, showBack) {
     document.getElementById('backBtn').style.display = showBack ? 'inline' : 'none';
 }
 
+function renderCityPage() {
+    const current = getCurrentCity();
+    const renderCity = (city, className) =>
+        `<div class="${className} ${city === current ? 'active' : ''}" onclick="selectCity('${city}')">${city}</div>`;
+    const hotGrid = document.getElementById('hotCityGrid');
+    const allList = document.getElementById('allCityList');
+    if (hotGrid) hotGrid.innerHTML = cityData.hot.map(city => renderCity(city, 'city-chip')).join('');
+    if (allList) allList.innerHTML = cityData.all.map(city => renderCity(city, 'city-row')).join('');
+    updateCityUI();
+}
+
+function setActiveHomeCategory(cat) {
+    document.querySelectorAll('.home-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.cat === cat);
+    });
+}
+
 function setActiveTab(name) {
     document.querySelectorAll('.tab-item').forEach(t => {
         t.classList.toggle('active', t.dataset.page === name);
@@ -406,31 +579,35 @@ function setActiveTab(name) {
 
 // --- 首页瀑布流渲染 ---
 function renderHomeList(cat) {
-    const filtered = cat && cat !== 'all'
-        ? houseData.filter(h => h.cat === cat)
+    const activeCat = cat || 'all';
+    const filtered = activeCat && activeCat !== 'all'
+        ? houseData.filter(h => h.cat === activeCat)
         : houseData;
 
-    const container = document.getElementById('waterfallList');
+    const container = document.getElementById('houseWaterfall');
     container.innerHTML = filtered.map(h => {
         const tagHtml = h.tags.map((t, i) => {
             const style = (h.tagStyles && h.tagStyles[i]) ? ' ' + h.tagStyles[i] : '';
             return `<span class="wf-tag${style}">${t}</span>`;
         }).join('');
 
-        const rentType = h.cat === 'share' ? '合租' : '整租';
+        const rentType = categoryLabels[h.cat] || '房源';
+        const badgeClass = h.promo ? ' orange' : '';
+        const coupon = getCouponsForHouse(h.id)[0];
 
         return `
         <div class="waterfall-card" onclick="navigate('/detail/${h.id}')">
             <div class="wf-image">
-                <img src="${h.image}" alt="${h.title}" style="height:${h.imageHeight / 400 * 170}px;">
+                <img src="${h.image}" alt="${h.title}">
+                <span class="wf-tag-badge${badgeClass}">${rentType}</span>
             </div>
             <div class="wf-info">
-                <div class="wf-title">${rentType}·${h.community} ${h.room} ${h.direction}</div>
-                <div class="wf-layout">${h.area} · ${h.direction} · ${h.floor}</div>
+                <div class="wf-title">${h.community} ${h.room}</div>
+                <div class="wf-meta">${h.area} | ${h.direction} | ${h.floor}</div>
                 <div class="wf-tags">${tagHtml}</div>
                 <div class="wf-bottom">
-                    <span class="wf-price">${h.price}<small>/月</small></span>
-                    <span class="wf-location">${h.location.substring(0, 8)}</span>
+                    <span class="wf-price">${h.price}<small>元/月</small></span>
+                    ${coupon ? `<span class="wf-coupon">${coupon.discount}</span>` : ''}
                 </div>
             </div>
         </div>`;
@@ -448,12 +625,13 @@ function renderDetail(id) {
     document.getElementById('detailOriginalPrice').textContent = h.originalPrice + '元/月';
     document.getElementById('detailPromo').textContent = h.promo || '';
     document.getElementById('detailRoom').textContent = h.room;
-    document.getElementById('detailRentType').textContent = (h.cat === 'share' ? '合租' : '整租') + '·' + h.direction + '卧';
+    document.getElementById('detailRentType').textContent = (categoryLabels[h.cat] || '房源') + '·' + h.direction + '卧';
     document.getElementById('detailArea').textContent = h.area;
     document.getElementById('detailDirection').textContent = h.direction;
     document.getElementById('detailFloor').textContent = h.floor;
     document.getElementById('detailTags').innerHTML =
         `<span class="tag blue">象滴滴合作公寓</span>` +
+        getCouponsForHouse(id).map(c => `<span class="tag coupon-tag">${c.discount}</span>`).join('') +
         h.tags.map(t => `<span class="tag">${t}</span>`).join('');
     document.getElementById('detailCommunity').textContent = h.community + ' ›';
     document.getElementById('detailLocation').textContent = h.location;
@@ -462,6 +640,7 @@ function renderDetail(id) {
     document.getElementById('detailDeposit').textContent = h.deposit;
     document.getElementById('detailBuildingName').textContent = h.community;
     document.getElementById('detailDistrict').innerHTML = h.district;
+    renderDetailCoupons(id);
 
     // 附近推荐
     const nearby = houseData.filter(x => x.id !== id).slice(0, 2);
@@ -480,6 +659,33 @@ function renderDetail(id) {
 
     // 收藏按钮状态
     updateFavUI();
+}
+
+function renderDetailCoupons(houseId) {
+    const box = document.getElementById('detailCouponList');
+    if (!box) return;
+    const coupons = getCouponsForHouse(houseId);
+    if (!coupons.length) {
+        box.innerHTML = '<div class="coupon-empty-line">暂无可领取优惠券</div>';
+        return;
+    }
+    box.innerHTML = coupons.map(coupon => {
+        const claimed = isCouponClaimed(coupon.id);
+        const left = Math.max(0, coupon.total - coupon.claimed);
+        return `
+            <div class="detail-coupon-card">
+                <div class="detail-coupon-main">
+                    <div class="detail-coupon-discount">${coupon.discount}</div>
+                    <div class="detail-coupon-name">${coupon.name}</div>
+                    <div class="detail-coupon-rule">${coupon.condition} · 剩余${left}张</div>
+                    <div class="detail-coupon-valid">${coupon.valid}</div>
+                </div>
+                <button class="detail-coupon-claim ${claimed ? 'claimed' : ''}"
+                        onclick="event.stopPropagation();claimCoupon(${coupon.id}, ${houseId})">
+                    ${claimed ? '已领' : '领取'}
+                </button>
+            </div>`;
+    }).join('');
 }
 
 // --- 消息列表 ---
@@ -558,6 +764,7 @@ function renderProfile() {
         document.getElementById('profileNickname').textContent = user.nickname || '用户';
     }
     updateFavUI();
+    updateCouponUI();
 }
 
 // --- 收藏页 ---
@@ -597,6 +804,44 @@ function removeFav(id) {
     renderFavorites();
 }
 
+// --- 我的优惠券页 ---
+function renderMyCoupons() {
+    const claimed = getClaimedCoupons();
+    const list = document.getElementById('couponList');
+    const empty = document.getElementById('couponEmpty');
+    const count = document.getElementById('couponPageCount');
+    if (count) count.textContent = claimed.length + '张';
+
+    if (!claimed.length) {
+        list.style.display = 'none';
+        empty.style.display = '';
+        return;
+    }
+
+    list.style.display = '';
+    empty.style.display = 'none';
+    list.innerHTML = claimed.map(record => {
+        const coupon = couponData.find(item => item.id === record.couponId);
+        if (!coupon) return '';
+        const house = houseData.find(item => item.id === record.houseId);
+        const scopeText = coupon.scopeType === 'all' ? '全平台房源可用' : (house ? house.community + ' 可用' : '指定房源可用');
+        return `
+        <div class="my-coupon-card" onclick="${house ? `navigate('/detail/${house.id}')` : `navigate('/home')`}">
+            <div class="my-coupon-side">
+                <strong>${coupon.discountType === 'discount' ? coupon.discountValue + '折' : coupon.discountValue + '元'}</strong>
+                <span>${coupon.serviceType === 'service_fee' ? '服务费' : '租金'}</span>
+            </div>
+            <div class="my-coupon-info">
+                <h4>${coupon.name}</h4>
+                <p>${coupon.condition}</p>
+                <p>${scopeText}</p>
+                <p class="my-coupon-valid">${coupon.valid}</p>
+            </div>
+            <span class="my-coupon-status">未使用</span>
+        </div>`;
+    }).join('');
+}
+
 // ============================================================
 // Toast 提示
 // ============================================================
@@ -631,6 +876,10 @@ document.addEventListener('DOMContentLoaded', () => {
         history.back();
     });
 
+    document.getElementById('cityPicker')?.addEventListener('click', () => {
+        navigate('/city');
+    });
+
     // 底部Tab
     document.querySelectorAll('.tab-item').forEach(tab => {
         tab.addEventListener('click', () => {
@@ -639,18 +888,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 分类标签
-    document.querySelectorAll('.category-tabs .tab').forEach(tab => {
-        tab.addEventListener('click', function () {
-            document.querySelectorAll('.category-tabs .tab').forEach(t => t.classList.remove('active'));
-            this.classList.add('active');
-            renderHomeList(this.dataset.cat);
-        });
-    });
-
-    // 分类标签
-    document.querySelectorAll('.category-tabs .tab').forEach(tab => {
-        tab.addEventListener('click', function () {
-            document.querySelectorAll('.category-tabs .tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.home-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            document.querySelectorAll('.home-tab').forEach(t => t.classList.remove('active'));
             this.classList.add('active');
             renderHomeList(this.dataset.cat);
         });
@@ -664,9 +904,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // 咨询按钮
     document.querySelectorAll('.consult-btn, .consult-coupon-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+            const coupon = currentDetailId ? getCouponsForHouse(currentDetailId)[0] : null;
+            if (coupon && !isCouponClaimed(coupon.id) && isLoggedIn()) {
+                claimCoupon(coupon.id, currentDetailId);
+            }
             showToast('正在连接客服...');
             setTimeout(() => navigate('/chat/1'), 500);
         });
+    });
+
+    document.querySelector('.coupon-btn')?.addEventListener('click', () => {
+        const coupon = currentDetailId ? getCouponsForHouse(currentDetailId)[0] : null;
+        if (!coupon) {
+            showToast('暂无可领取优惠券');
+            return;
+        }
+        claimCoupon(coupon.id, currentDetailId);
     });
 
     // 电话按钮
@@ -702,6 +955,8 @@ document.addEventListener('DOMContentLoaded', () => {
             renderProfile();
         }
     });
+
+    updateCouponUI();
 
     // 详情页标签切换
     document.querySelectorAll('.detail-tabs .tab, .image-tabs .tab').forEach(tab => {
@@ -805,12 +1060,12 @@ document.addEventListener('DOMContentLoaded', () => {
         renderSearchHistory();
     });
 
-    // 首页"查看房源"按钮直接进列表页（展示全部）
-    document.getElementById('searchBtn').addEventListener('click', () => {
+    // 首页"查看房源"按钮直接进列表页
+    document.getElementById('searchBtn')?.addEventListener('click', () => {
         navigate('/list');
     });
     // 首页搜索框聚焦进搜索页
-    document.getElementById('searchInput').addEventListener('focus', () => {
+    document.getElementById('searchInput')?.addEventListener('focus', () => {
         navigate('/search');
     });
 });
@@ -1114,7 +1369,7 @@ function applyFilters() {
     // 户型筛选
     if (currentFilters.room) {
         if (currentFilters.room === '合租') {
-            results = results.filter(h => h.cat === 'share');
+            results = results.filter(h => h.title.includes('合租') || h.tags.includes('可月付'));
         } else {
             results = results.filter(h => h.room.includes(currentFilters.room));
         }
@@ -1156,7 +1411,7 @@ function applyFilters() {
                 <div class="lp-card-tags">${h.tags.map(t => `<span>${t}</span>`).join('')}</div>
                 <div class="lp-card-bottom">
                     <span class="lp-card-price">¥${h.price}<small>/月</small></span>
-                    ${h.promo ? `<span class="lp-card-promo">${h.promo}</span>` : ''}
+                    ${getCouponsForHouse(h.id)[0] ? `<span class="lp-card-promo">${getCouponsForHouse(h.id)[0].discount}</span>` : (h.promo ? `<span class="lp-card-promo">${h.promo}</span>` : '')}
                 </div>
             </div>
         </div>
@@ -1216,33 +1471,22 @@ function handleSettleSubmit() {
     const name = document.getElementById('settleName').value.trim();
     const phone = document.getElementById('settlePhone').value.trim();
     const city = document.getElementById('settleCity').value.trim();
+    const company = document.getElementById('settleCompany').value.trim();
     const agreed = document.getElementById('settleAgree').checked;
 
-    // 获取选中的入驻类型
-    const typeGroup = document.getElementById('settleType');
-    const activeType = typeGroup ? typeGroup.querySelector('.form-radio.active') : null;
-    const settleType = activeType ? activeType.dataset.value : '';
-
-    // 获取选中的房源数量
-    const countGroup = document.getElementById('settleCount');
-    const activeCount = countGroup ? countGroup.querySelector('.form-radio.active') : null;
-    const houseCount = activeCount ? activeCount.dataset.value : '';
-
     // 表单验证
-    if (!settleType) { showToast('请选择入驻类型'); return; }
     if (!name) { showToast('请输入联系人姓名'); return; }
     if (!phone || !/^1\d{10}$/.test(phone)) { showToast('请输入正确的手机号码'); return; }
+    if (!company) { showToast('请输入公寓/品牌名称'); return; }
     if (!city) { showToast('请输入房源所在城市'); return; }
     if (!agreed) { showToast('请先同意入驻协议和隐私政策'); return; }
 
     // 收集表单数据
     const formData = {
-        type: settleType,
         name,
         phone,
-        company: document.getElementById('settleCompany').value.trim(),
+        company,
         city,
-        houseCount,
         remark: document.getElementById('settleRemark').value.trim(),
         submitTime: new Date().toISOString()
     };

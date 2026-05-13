@@ -2357,6 +2357,67 @@ input, select, textarea, button {
     box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15);
 }
 
+.coupon-house-list {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    max-height: 220px;
+    overflow: auto;
+}
+
+.coupon-house-row {
+    display: grid;
+    grid-template-columns: 28px 1.8fr 0.8fr 0.7fr 0.9fr 0.8fr;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--divider-color);
+    cursor: pointer;
+}
+
+.coupon-house-row:last-child {
+    border-bottom: none;
+}
+
+.coupon-house-row:hover {
+    background: var(--primary-light);
+}
+
+.coupon-house-main {
+    font-weight: 500;
+}
+
+.coupon-trend-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 150px;
+    padding: 16px;
+    border: 1px solid var(--divider-color);
+    border-radius: var(--radius);
+}
+
+.coupon-trend-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.coupon-trend-bar .bar {
+    width: 100%;
+    max-width: 34px;
+    background: linear-gradient(180deg, var(--primary-hover), var(--primary-color));
+    border-radius: 4px 4px 0 0;
+}
+
+.coupon-trend-bar em {
+    font-style: normal;
+    color: var(--text-primary);
+}
+
 /* ============================================
    7. 表格 - Table
    ============================================ */
@@ -3422,6 +3483,13 @@ input, select, textarea, button {
 }
 .preview-delete:hover {
     color: #f5222d;
+}
+/* 地址申请按钮 */
+.addr-apply-btn {
+    margin-left: 8px;
+    white-space: nowrap;
+    padding: 4px 10px;
+    font-size: 12px;
 }
 /* 自助拍摄分割线 */
 .vr-divider-text {

@@ -43,7 +43,7 @@ function doLogin() {
     localStorage.setItem('xdd_logged_in', '1');
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('appContainer').style.display = 'flex';
-    showPage('dashboard');
+    showPage(location.hash ? location.hash.slice(1) : 'dashboard');
 }
 
 // 显示注册
@@ -78,6 +78,10 @@ function showPage(pageId) {
                 if (arrow) arrow.classList.add('open');
             }
         }
+    }
+
+    if (pageId === 'marketing-coupon' && typeof renderCouponList === 'function') {
+        renderCouponList();
     }
 }
 
@@ -777,7 +781,7 @@ window.onload = function() {
     if (localStorage.getItem('xdd_logged_in')) {
         document.getElementById('loginPage').style.display = 'none';
         document.getElementById('appContainer').style.display = 'flex';
-        showPage('dashboard');
+        showPage(location.hash ? location.hash.slice(1) : 'dashboard');
     } else {
         document.getElementById('loginPage').style.display = 'flex';
         document.getElementById('appContainer').style.display = 'none';
@@ -1708,9 +1712,9 @@ function initCommonInteractions() {
 
 function switchScopedTab(btn) {
     const tabName = btn.dataset.tab;
-    const page = btn.closest('.page') || document;
+    const scope = btn.closest('.modal, .sub-modal, .page') || document;
     const tabs = btn.closest('.tabs');
-    const contents = page.querySelector('.tab-contents');
+    const contents = scope.querySelector('.tab-contents');
 
     if (tabs) {
         tabs.querySelectorAll('.tab-btn').forEach(item => item.classList.remove('active'));
@@ -2012,7 +2016,91 @@ function submitAddressApply() {
 }
 
 function editAddress(id) {
-    openInfoModal('地址详情', `正在查看地址 ADR00${id}，可在真实接口接入后编辑或补充审核信息。`);
+    var addressMap = {
+        1: {
+            code: 'ADR001',
+            area: '北京市朝阳区',
+            community: '望京花园',
+            building: '1号楼',
+            unit: '1单元',
+            room: '101',
+            usage: '住宅',
+            roomType: '普通住宅',
+            floor: '10 / 28层',
+            houseArea: '85㎡',
+            propertyAddress: '北京市朝阳区望京花园1号楼1单元101',
+            contact: '张经理',
+            phone: '138****5678',
+            status: '已通过',
+            applyTime: '2025-05-01 10:00:00',
+            auditTime: '2025-05-02 14:20:00',
+            auditRemark: '地址信息完整，产权地址与楼栋门牌匹配。'
+        },
+        2: {
+            code: 'ADR002',
+            area: '北京市海淀区',
+            community: '中关村软件园',
+            building: '2号楼',
+            unit: '-',
+            room: '502',
+            usage: '公寓',
+            roomType: '商住楼',
+            floor: '5 / 18层',
+            houseArea: '45㎡',
+            propertyAddress: '北京市海淀区中关村软件园2号楼502',
+            contact: '李经理',
+            phone: '159****1234',
+            status: '待审核',
+            applyTime: '2025-05-05 09:30:00',
+            auditTime: '-',
+            auditRemark: '平台审核中。'
+        },
+        3: {
+            code: 'ADR003',
+            area: '上海市浦东新区',
+            community: '陆家嘴金融中心',
+            building: 'A座',
+            unit: '-',
+            room: '1801',
+            usage: '公寓',
+            roomType: '大平层',
+            floor: '18 / 32层',
+            houseArea: '120㎡',
+            propertyAddress: '上海市浦东新区陆家嘴金融中心A座1801',
+            contact: '王经理',
+            phone: '186****8899',
+            status: '已驳回',
+            applyTime: '2025-05-06 16:45:00',
+            auditTime: '2025-05-08 11:00:00',
+            auditRemark: '产权地址与申请门牌号不一致，请核实后重新提交。'
+        }
+    };
+    var address = addressMap[id] || addressMap[1];
+    var content = `
+        <div class="detail-grid">
+            <div class="detail-item"><label>地址ID</label><span>${address.code}</span></div>
+            <div class="detail-item"><label>省市区</label><span>${address.area}</span></div>
+            <div class="detail-item"><label>小区</label><span>${address.community}</span></div>
+            <div class="detail-item"><label>楼栋</label><span>${address.building}</span></div>
+            <div class="detail-item"><label>单元</label><span>${address.unit}</span></div>
+            <div class="detail-item"><label>门牌号</label><span>${address.room}</span></div>
+            <div class="detail-item"><label>房屋用途</label><span>${address.usage}</span></div>
+            <div class="detail-item"><label>房号类型</label><span>${address.roomType}</span></div>
+            <div class="detail-item"><label>楼层</label><span>${address.floor}</span></div>
+            <div class="detail-item"><label>面积</label><span>${address.houseArea}</span></div>
+            <div class="detail-item"><label>联系人</label><span>${address.contact}</span></div>
+            <div class="detail-item"><label>联系电话</label><span>${address.phone}</span></div>
+            <div class="detail-item" style="grid-column: 1 / -1;"><label>产权地址</label><span>${address.propertyAddress}</span></div>
+            <div class="detail-item"><label>审核状态</label><span>${address.status}</span></div>
+            <div class="detail-item"><label>申请时间</label><span>${address.applyTime}</span></div>
+            <div class="detail-item"><label>审核时间</label><span>${address.auditTime}</span></div>
+            <div class="detail-item" style="grid-column: 1 / -1;"><label>审核备注</label><span>${address.auditRemark}</span></div>
+        </div>
+        <div class="modal-footer" style="margin-top: 16px;">
+            <button class="btn btn-primary" onclick="closeModal()">关闭</button>
+        </div>
+    `;
+    showModal('地址申请详情', content);
 }
 
 function resubmitAddress(id) {
@@ -2024,10 +2112,7 @@ function viewProblemDetail(id) {
 }
 
 function fixProblemHouse(id) {
-    openFormModal('修改问题房源', [
-        { label: '整改说明', placeholder: '请输入本次修改说明' },
-        { label: '补充材料', placeholder: '请填写图片或资料链接' }
-    ], '提交整改');
+    editHouse(id);
 }
 
 function copyVRLink(id) { showToast(`VR链接 ${id} 已复制`, 'success'); }
@@ -2049,7 +2134,6 @@ function viewFollowHistory(id) { openInfoModal('跟进历史', `商机 ${id} 的
 function buyProduct(id) { showToast(`推广产品 ${id} 已加入购买流程`, 'success'); }
 function showProductGuide() { openInfoModal('推广产品说明', '推广产品支持置顶、商机获取、品牌曝光等形式，可按天数或商机数量购买。'); }
 function applyActivity(id) { showToast(`活动 ${id} 已报名`, 'success'); }
-function addCoupon() { openFormModal('新建优惠券', [{ label: '优惠券名称', placeholder: '请输入名称' }, { label: '优惠金额', placeholder: '请输入金额' }]); }
 function viewPromoEffect(id) { openInfoModal('推广效果', `推广订单 ${id} 的曝光、点击和转化数据。`); }
 function exportPromoData() { showToast('推广数据已导出', 'success'); }
 function payDeposit() { showToast('保证金缴纳功能已打开', 'success'); }
@@ -2707,24 +2791,1187 @@ function deleteActivity(id) {
     }
 }
 
-// 查看优惠券详情
-function viewCoupon(id) {
-    showToast('查看优惠券: ' + id, 'info');
+// ==================== 优惠券管理 ====================
+
+var couponList = [
+    {
+        id: 1,
+        name: '营销产品满100减20',
+        type: 'platform_b',
+        serviceType: 'marketing',
+        discountType: 'amount',
+        discountValue: 20,
+        discount: '满100减20象币',
+        condition: '购买营销产品可用',
+        valid: '2025年05月01日 至 2025年12月31日',
+        total: 1000,
+        claimed: 856,
+        used: 356,
+        status: 'active',
+        scope: '营销产品可用',
+        scopeType: 'marketing',
+        relatedHouses: [],
+        claimTrend: [
+            { date: '05-01', count: 120 },
+            { date: '05-02', count: 85 },
+            { date: '05-03', count: 156 },
+            { date: '05-04', count: 92 },
+            { date: '05-05', count: 134 },
+            { date: '05-06', count: 78 },
+            { date: '05-07', count: 191 }
+        ],
+        useRecords: [
+            { user: 'XX公寓', house: '置顶推广订单', time: '2025-05-15 14:30', amount: 20 },
+            { user: 'AA公寓', house: '商机获取订单', time: '2025-05-18 09:20', amount: 20 },
+            { user: 'BB公寓', house: '首页快车订单', time: '2025-05-20 16:45', amount: 20 }
+        ]
+    },
+    {
+        id: 2,
+        name: '新人首租立减500',
+        type: 'platform_c',
+        serviceType: 'first_month_rent',
+        discountType: 'amount',
+        discountValue: 500,
+        discount: '满2000减500元',
+        condition: '首租用户可用',
+        valid: '2025年05月01日 至 2025年12月31日',
+        total: 500,
+        claimed: 156,
+        used: 89,
+        status: 'pending',
+        scope: '全平台房源',
+        scopeType: 'all',
+        relatedHouses: [],
+        claimTrend: [
+            { date: '06-01', count: 45 },
+            { date: '06-02', count: 67 },
+            { date: '06-03', count: 44 }
+        ],
+        useRecords: [
+            { user: '赵女士', house: '望京花园 1号楼 101', time: '2025-06-05 10:15', amount: 500 },
+            { user: '钱先生', house: '中关村软件园 2号楼 502', time: '2025-06-08 15:30', amount: 500 }
+        ]
+    },
+    {
+        id: 5,
+        name: '月租9折优惠券',
+        type: 'platform_c',
+        serviceType: 'monthly_rent',
+        discountType: 'discount',
+        discountValue: 9,
+        discount: '月租9折',
+        condition: '满3000元可用',
+        valid: '2025年06月01日 至 2025年08月31日',
+        total: 500,
+        claimed: 156,
+        used: 89,
+        status: 'pending',
+        scope: '指定房源',
+        scopeType: 'houses',
+        relatedHouses: [1, 2],
+        claimTrend: [
+            { date: '06-01', count: 45 },
+            { date: '06-02', count: 67 },
+            { date: '06-03', count: 44 }
+        ],
+        useRecords: [
+            { user: '赵女士', house: '望京花园 1号楼 101', time: '2025-06-05 10:15', amount: 650 },
+            { user: '钱先生', house: '中关村软件园 2号楼 502', time: '2025-06-08 15:30', amount: 420 }
+        ]
+    },
+    {
+        id: 3,
+        name: '品牌公寓专属8折券',
+        type: 'merchant',
+        serviceType: 'monthly_rent',
+        discountType: 'discount',
+        discountValue: 8,
+        discount: '月租8折',
+        condition: '指定商家房源可用',
+        valid: '2025年05月01日 至 2025年05月31日',
+        total: 200,
+        claimed: 120,
+        used: 45,
+        status: 'active',
+        scope: '商家房源',
+        scopeType: 'houses',
+        relatedHouses: [1, 3],
+        claimTrend: [
+            { date: '05-01', count: 35 },
+            { date: '05-02', count: 28 },
+            { date: '05-03', count: 57 }
+        ],
+        useRecords: [
+            { user: '孙先生', house: '望京花园 1号楼 101', time: '2025-05-10 11:20', amount: 1300 },
+            { user: '周女士', house: '陆家嘴金融中心 A座 1801', time: '2025-05-15 14:00', amount: 840 }
+        ]
+    },
+    {
+        id: 4,
+        name: '老客户回馈券',
+        type: 'merchant',
+        serviceType: 'service_fee',
+        discountType: 'amount',
+        discountValue: 200,
+        discount: '满1500减200元',
+        condition: '老用户可用',
+        valid: '2025年01月01日 至 2025年03月31日',
+        total: 100,
+        claimed: 100,
+        used: 100,
+        status: 'expired',
+        scope: '指定房源',
+        scopeType: 'houses',
+        relatedHouses: [4],
+        claimTrend: [],
+        useRecords: [
+            { user: '吴先生', house: '西湖国际 3号楼 301', time: '2025-01-15 09:30', amount: 200 }
+        ]
+    }
+];
+
+var couponHouseList = [
+    { id: 1, address: '望京花园 1号楼 101', type: '2室1厅', area: '85㎡', rent: '6500元/月', status: '已上架' },
+    { id: 2, address: '中关村软件园 2号楼 502', type: '1室1厅', area: '45㎡', rent: '4200元/月', status: '已上架' },
+    { id: 3, address: '陆家嘴金融中心 A座 1801', type: '3室2厅', area: '120㎡', rent: '15000元/月', status: '待审核' },
+    { id: 4, address: '西湖国际 3号楼 301', type: '2室2厅', area: '90㎡', rent: '5800元/月', status: '已上架' }
+];
+
+function getCouponOwnerText(type) {
+    var map = {
+        platform_b: '平台类（B端）',
+        platform_c: '平台类（C端）',
+        platform: '平台类（C端）',
+        merchant: '商家类'
+    };
+    return map[type] || type;
 }
 
-// 创建优惠券
+function getCouponServiceTypeText(type) {
+    var map = {
+        marketing: '营销推广',
+        monthly_rent: '月租金',
+        first_month_rent: '首月租金',
+        service_fee: '服务费',
+        other: '其他费用'
+    };
+    return map[type] || type || '-';
+}
+
+function getCouponDiscountTypeText(type) {
+    return type === 'discount' ? '折扣' : '固定金额/值';
+}
+
+function getCouponDiscountValueLabel(type) {
+    return type === 'discount' ? '折扣值' : '固定值';
+}
+
+function getCouponDiscountValuePlaceholder(type) {
+    return type === 'discount' ? '请输入折扣，如：9' : '请输入金额或象币数，如：500';
+}
+
+function buildCouponDiscountText(discountType, discountValue, ownerType) {
+    if (discountType === 'discount') {
+        return discountValue + '折';
+    }
+    var unit = ownerType === 'platform_b' ? '象币' : '元';
+    return '减' + discountValue + unit;
+}
+
+function onCouponDiscountTypeChange(selectId, inputId, labelId) {
+    var discountType = document.getElementById(selectId)?.value || 'amount';
+    var input = document.getElementById(inputId);
+    var label = document.getElementById(labelId);
+    if (input) input.placeholder = getCouponDiscountValuePlaceholder(discountType);
+    if (label) label.textContent = getCouponDiscountValueLabel(discountType);
+}
+
+function formatDateToCn(value) {
+    var match = String(value || '').trim().match(/^(\d{4})[-年](\d{1,2})[-月](\d{1,2})日?$/);
+    if (!match) return value || '';
+    return match[1] + '年' + match[2].padStart(2, '0') + '月' + match[3].padStart(2, '0') + '日';
+}
+
+function formatDateRangeToCn(value) {
+    var parts = String(value || '').split('至');
+    if (parts.length !== 2) return value || '';
+    return formatDateToCn(parts[0].trim()) + ' 至 ' + formatDateToCn(parts[1].trim());
+}
+
+function getCouponStatus(status) {
+    var map = {
+        active: { text: '进行中', cls: 'online' },
+        pending: { text: '未开始', cls: 'pending' },
+        expired: { text: '已过期', cls: 'completed' },
+        disabled: { text: '已禁用', cls: 'problem' }
+    };
+    return map[status] || map.pending;
+}
+
+function getFilteredCoupons() {
+    var type = document.getElementById('couponTypeFilter')?.value || '';
+    var status = document.getElementById('couponStatusFilter')?.value || '';
+    return couponList.filter(function(item) {
+        return (!type || item.type === type) && (!status || item.status === status);
+    });
+}
+
+function renderCouponStats(list) {
+    var claimed = list.reduce(function(sum, item) { return sum + item.claimed; }, 0);
+    var used = list.reduce(function(sum, item) { return sum + item.used; }, 0);
+    var totalDiscount = used * 320;
+    var rate = claimed ? Math.round(used / claimed * 100) : 0;
+
+    var statClaimed = document.getElementById('statClaimed');
+    var statUsed = document.getElementById('statUsed');
+    var statUseRate = document.getElementById('statUseRate');
+    var statDiscount = document.getElementById('statDiscount');
+    if (statClaimed) statClaimed.textContent = claimed;
+    if (statUsed) statUsed.textContent = used;
+    if (statUseRate) statUseRate.textContent = rate + '%';
+    if (statDiscount) statDiscount.textContent = '¥' + totalDiscount.toLocaleString();
+}
+
+function renderCouponList() {
+    var tbody = document.getElementById('couponTableBody');
+    if (!tbody) return;
+
+    var list = getFilteredCoupons();
+    renderCouponStats(list);
+
+    if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#8c8c8c;padding:32px;">暂无优惠券数据</td></tr>';
+    } else {
+        tbody.innerHTML = list.map(function(item) {
+            var status = getCouponStatus(item.status);
+            return `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${getCouponOwnerText(item.type)}</td>
+                    <td>${getCouponServiceTypeText(item.serviceType)}</td>
+                    <td>${item.discount}</td>
+                    <td>${item.valid}</td>
+                    <td>${item.claimed}</td>
+                    <td><span class="status-badge ${status.cls}">${status.text}</span></td>
+                    <td>${item.scope}</td>
+                    <td class="action-cell">
+                        <button class="btn-icon" title="查看" onclick="viewCoupon(${item.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn-icon" title="编辑" onclick="editCoupon(${item.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-icon" title="删除" onclick="deleteCoupon(${item.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    var info = document.getElementById('couponPageInfo');
+    var buttons = document.getElementById('couponPageButtons');
+    if (info) info.textContent = '共 ' + list.length + ' 条记录';
+    if (buttons) {
+        buttons.innerHTML = `
+            <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+        `;
+    }
+}
+
+function initCouponModule() {
+    if (window.__xddCouponInited) return;
+    window.__xddCouponInited = true;
+    var typeFilter = document.getElementById('couponTypeFilter');
+    var statusFilter = document.getElementById('couponStatusFilter');
+    if (typeFilter) typeFilter.addEventListener('change', renderCouponList);
+    if (statusFilter) statusFilter.addEventListener('change', renderCouponList);
+    renderCouponList();
+}
+
+function getSelectedCouponHouseIds() {
+    return Array.from(document.querySelectorAll('.coupon-house-check:checked')).map(function(input) {
+        return parseInt(input.value, 10);
+    });
+}
+
+function updateCouponHouseCount() {
+    var countEl = document.getElementById('couponHouseSelectedCount');
+    if (countEl) countEl.textContent = getSelectedCouponHouseIds().length;
+}
+
+function renderCouponHousePicker(selectedIds, keyword) {
+    selectedIds = selectedIds || [];
+    keyword = (keyword || '').trim();
+    var wrap = document.getElementById('couponHouseList');
+    if (!wrap) return;
+    var list = couponHouseList.filter(function(house) {
+        return !keyword || house.address.indexOf(keyword) !== -1;
+    });
+    wrap.innerHTML = list.map(function(house) {
+        var checked = selectedIds.indexOf(house.id) !== -1 ? 'checked' : '';
+        return `
+            <label class="coupon-house-row">
+                <input type="checkbox" class="coupon-house-check" value="${house.id}" ${checked} onchange="updateCouponHouseCount()">
+                <span class="coupon-house-main">${house.address}</span>
+                <span>${house.type}</span>
+                <span>${house.area}</span>
+                <span>${house.rent}</span>
+                <span class="status-badge ${house.status === '已上架' ? 'online' : 'pending'}">${house.status}</span>
+            </label>
+        `;
+    }).join('') || '<div style="padding:16px;color:#8c8c8c;text-align:center;">暂无匹配房源</div>';
+    updateCouponHouseCount();
+}
+
+function searchCouponHouses() {
+    renderCouponHousePicker(getSelectedCouponHouseIds(), document.getElementById('couponHouseSearch')?.value || '');
+}
+
+function toggleAllCouponHouses(checked) {
+    document.querySelectorAll('.coupon-house-check').forEach(function(input) {
+        input.checked = checked;
+    });
+    updateCouponHouseCount();
+}
+
+function onCouponTypeChange() {
+    var type = document.getElementById('couponTypeInput')?.value || 'platform_c';
+    var scopeSelect = document.getElementById('couponScopeTypeInput');
+    var serviceSelect = document.getElementById('couponServiceTypeInput');
+    if (!scopeSelect) return;
+    Array.from(scopeSelect.options).forEach(function(option) {
+        option.disabled = false;
+    });
+    if (serviceSelect) {
+        Array.from(serviceSelect.options).forEach(function(option) {
+            option.disabled = false;
+        });
+    }
+    if (type === 'platform_b') {
+        scopeSelect.value = 'marketing';
+        Array.from(scopeSelect.options).forEach(function(option) {
+            option.disabled = option.value !== 'marketing';
+        });
+        if (serviceSelect) {
+            serviceSelect.value = 'marketing';
+            Array.from(serviceSelect.options).forEach(function(option) {
+                option.disabled = option.value !== 'marketing';
+            });
+        }
+    } else if (type === 'merchant') {
+        scopeSelect.value = 'houses';
+        Array.from(scopeSelect.options).forEach(function(option) {
+            option.disabled = option.value !== 'houses';
+        });
+        if (serviceSelect && serviceSelect.value === 'marketing') {
+            serviceSelect.value = 'monthly_rent';
+        }
+        if (serviceSelect) {
+            Array.from(serviceSelect.options).forEach(function(option) {
+                option.disabled = option.value === 'marketing';
+            });
+        }
+    } else if (scopeSelect.value === 'marketing') {
+        scopeSelect.value = 'all';
+        if (serviceSelect && serviceSelect.value === 'marketing') {
+            serviceSelect.value = 'monthly_rent';
+        }
+    }
+    onCouponScopeChange();
+}
+
+function onCouponScopeChange() {
+    var scope = document.getElementById('couponScopeTypeInput')?.value || 'all';
+    var picker = document.getElementById('couponHousePicker');
+    if (picker) picker.style.display = scope === 'houses' ? 'block' : 'none';
+    updateCouponHouseCount();
+}
+
+function buildCouponHousePicker(selectedIds) {
+    return `
+        <div class="form-group" id="couponHousePicker" style="display:none;">
+            <label>关联房源</label>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+                <input type="text" class="form-control" id="couponHouseSearch" placeholder="按地址搜索房源" oninput="searchCouponHouses()">
+                <button type="button" class="btn btn-outline" onclick="toggleAllCouponHouses(true)">全选</button>
+                <button type="button" class="btn btn-outline" onclick="toggleAllCouponHouses(false)">取消全选</button>
+            </div>
+            <div style="font-size:12px;color:#595959;margin-bottom:8px;">已选择 <span id="couponHouseSelectedCount">0</span> 套房源</div>
+            <div id="couponHouseList" class="coupon-house-list"></div>
+        </div>
+    `;
+}
+
+function addCoupon() {
+    var content = `
+        <div class="form-section">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>优惠券名称 <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="couponNameInput" placeholder="请输入优惠券名称">
+                </div>
+                <div class="form-group">
+                    <label>优惠券归属</label>
+                    <select class="form-control" id="couponTypeInput" onchange="onCouponTypeChange()">
+                        <option value="platform_b">平台类（B端）</option>
+                        <option value="platform_c">平台类（C端）</option>
+                        <option value="merchant">商家类</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>优惠券类型</label>
+                    <select class="form-control" id="couponServiceTypeInput">
+                        <option value="monthly_rent">月租金</option>
+                        <option value="first_month_rent">首月租金</option>
+                        <option value="service_fee">服务费</option>
+                        <option value="marketing">营销推广</option>
+                        <option value="other">其他费用</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>优惠方式</label>
+                    <select class="form-control" id="couponDiscountTypeInput" onchange="onCouponDiscountTypeChange('couponDiscountTypeInput', 'couponDiscountValueInput', 'couponDiscountValueLabel')">
+                        <option value="amount">固定金额/值</option>
+                        <option value="discount">折扣</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label><span id="couponDiscountValueLabel">固定值</span> <span class="required">*</span></label>
+                    <input type="number" class="form-control" id="couponDiscountValueInput" min="0" step="0.01" placeholder="请输入金额或象币数，如：500">
+                </div>
+                <div class="form-group">
+                    <label>优惠内容</label>
+                    <input type="text" class="form-control" id="couponDiscountInput" placeholder="可选，不填将按优惠方式自动生成">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>使用条件</label>
+                    <input type="text" class="form-control" id="couponConditionInput" placeholder="如：满2000元可用">
+                </div>
+                <div class="form-group">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>有效期开始</label>
+                    <input type="date" class="form-control" id="couponValidStartInput">
+                </div>
+                <div class="form-group">
+                    <label>有效期结束</label>
+                    <input type="date" class="form-control" id="couponValidEndInput">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>发放总量</label>
+                    <input type="number" class="form-control" id="couponTotalInput" value="100" min="1">
+                </div>
+                <div class="form-group">
+                    <label>使用范围</label>
+                    <select class="form-control" id="couponScopeTypeInput" onchange="onCouponScopeChange()">
+                        <option value="all">全平台可用</option>
+                        <option value="houses">指定房源</option>
+                        <option value="marketing">营销产品可用</option>
+                    </select>
+                </div>
+                <div class="form-group"></div>
+            </div>
+            ${buildCouponHousePicker([])}
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="createCoupon()">保存</button>
+        </div>
+    `;
+    showModal('新建优惠券', content);
+    setTimeout(function() {
+        renderCouponHousePicker([]);
+        onCouponTypeChange();
+        onCouponDiscountTypeChange('couponDiscountTypeInput', 'couponDiscountValueInput', 'couponDiscountValueLabel');
+    }, 0);
+}
+
 function createCoupon() {
-    showToast('创建优惠券', 'info');
+    var name = document.getElementById('couponNameInput')?.value.trim();
+    if (!name) {
+        showToast('请输入优惠券名称', 'error');
+        return;
+    }
+    var type = document.getElementById('couponTypeInput')?.value || 'platform_c';
+    var serviceType = document.getElementById('couponServiceTypeInput')?.value || 'monthly_rent';
+    var discountType = document.getElementById('couponDiscountTypeInput')?.value || 'amount';
+    var discountValue = parseFloat(document.getElementById('couponDiscountValueInput')?.value);
+    if (!discountValue || discountValue <= 0) {
+        showToast(discountType === 'discount' ? '请输入折扣值' : '请输入固定值', 'error');
+        return;
+    }
+    var discount = document.getElementById('couponDiscountInput')?.value.trim() || buildCouponDiscountText(discountType, discountValue, type);
+    var condition = document.getElementById('couponConditionInput')?.value.trim();
+    var validStartRaw = document.getElementById('couponValidStartInput')?.value || '';
+    var validEndRaw = document.getElementById('couponValidEndInput')?.value || '';
+    var validStart = formatDateToCn(validStartRaw);
+    var validEnd = formatDateToCn(validEndRaw);
+    if (!condition) {
+        showToast('请输入使用条件', 'error');
+        return;
+    }
+    if (!validStartRaw || !validEndRaw) {
+        showToast('请选择有效期', 'error');
+        return;
+    }
+    if (validStartRaw > validEndRaw) {
+        showToast('有效期开始时间不能晚于结束时间', 'error');
+        return;
+    }
+    var total = parseInt(document.getElementById('couponTotalInput')?.value, 10) || 100;
+    var scopeType = document.getElementById('couponScopeTypeInput')?.value || 'all';
+    var relatedHouses = scopeType === 'houses' ? getSelectedCouponHouseIds() : [];
+    if (scopeType === 'houses' && !relatedHouses.length) {
+        showToast('请选择关联房源', 'error');
+        return;
+    }
+    var scope = scopeType === 'marketing' ? '营销产品可用' : (scopeType === 'all' ? '全平台房源' : '指定房源');
+    couponList.unshift({
+        id: Date.now(),
+        name: name,
+        type: type,
+        serviceType: serviceType,
+        discountType: discountType,
+        discountValue: discountValue,
+        discount: discount,
+        condition: condition,
+        valid: validStart + ' 至 ' + validEnd,
+        total: total,
+        claimed: 0,
+        used: 0,
+        status: 'pending',
+        scope: scope,
+        scopeType: scopeType,
+        relatedHouses: relatedHouses,
+        claimTrend: [],
+        useRecords: []
+    });
+    closeModal();
+    renderCouponList();
+    showToast('优惠券已创建', 'success');
 }
 
-// 编辑优惠券
+function viewCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    var status = getCouponStatus(item.status);
+    var useRate = item.claimed ? Math.round(item.used / item.claimed * 100) : 0;
+    var totalDiscount = item.useRecords.reduce(function(sum, record) { return sum + record.amount; }, 0);
+    var trendMax = Math.max.apply(null, item.claimTrend.map(function(point) { return point.count; }).concat([1]));
+    var trendHtml = item.claimTrend.length ? item.claimTrend.map(function(point) {
+        var height = Math.max(10, Math.round(point.count / trendMax * 96));
+        return '<div class="coupon-trend-bar"><div class="bar" style="height:' + height + 'px;"></div><span>' + point.date + '</span><em>' + point.count + '</em></div>';
+    }).join('') : '<div style="color:#8c8c8c;padding:16px;text-align:center;">暂无领取趋势数据</div>';
+    var recordsHtml = item.useRecords.length ? item.useRecords.map(function(record) {
+        return '<tr><td>' + record.user + '</td><td>' + record.house + '</td><td>' + record.time + '</td><td>¥' + record.amount + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="text-align:center;color:#8c8c8c;">暂无使用明细</td></tr>';
+    var relatedText = item.scopeType === 'marketing' ? '营销产品' : (item.scopeType === 'all' ? '全平台房源' : ((item.relatedHouses || []).length + ' 套房源'));
+    showModal('优惠券详情', `
+        <div class="tabs coupon-detail-tabs">
+            <button class="tab-btn active" data-tab="coupon-basic">基础信息</button>
+            <button class="tab-btn" data-tab="coupon-stats">领取统计</button>
+            <button class="tab-btn" data-tab="coupon-records">使用明细</button>
+        </div>
+        <div class="tab-contents" style="margin-top:16px;">
+            <div class="tab-content active" data-tab="coupon-basic">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>优惠券名称</label><span>${item.name}</span></div>
+                    <div class="detail-item"><label>优惠券归属</label><span>${getCouponOwnerText(item.type)}</span></div>
+                    <div class="detail-item"><label>优惠券类型</label><span>${getCouponServiceTypeText(item.serviceType)}</span></div>
+                    <div class="detail-item"><label>优惠方式</label><span>${getCouponDiscountTypeText(item.discountType)}</span></div>
+                    <div class="detail-item"><label>${getCouponDiscountValueLabel(item.discountType)}</label><span>${item.discountValue || '-'}</span></div>
+                    <div class="detail-item"><label>优惠内容</label><span>${item.discount}</span></div>
+                    <div class="detail-item"><label>使用条件</label><span>${item.condition}</span></div>
+                    <div class="detail-item"><label>有效期</label><span>${item.valid}</span></div>
+                    <div class="detail-item"><label>状态</label><span>${status.text}</span></div>
+                    <div class="detail-item"><label>发放总量</label><span>${item.total}</span></div>
+                    <div class="detail-item"><label>使用范围</label><span>${item.scope}</span></div>
+                    <div class="detail-item"><label>关联房源</label><span>${relatedText}</span></div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-stats">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>已领取</label><span>${item.claimed}</span></div>
+                    <div class="detail-item"><label>已使用</label><span>${item.used}</span></div>
+                    <div class="detail-item"><label>使用率</label><span>${useRate}%</span></div>
+                    <div class="detail-item"><label>核销金额</label><span>¥${totalDiscount.toLocaleString()}</span></div>
+                </div>
+                <div class="section-card" style="margin-top:16px;">
+                    <div class="section-header"><h3>领取趋势</h3></div>
+                    <div class="coupon-trend-chart">${trendHtml}</div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-records">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>使用用户</th><th>房源</th><th>使用时间</th><th>优惠金额</th></tr></thead>
+                        <tbody>${recordsHtml}</tbody>
+                    </table>
+                </div>
+                <div class="pagination" style="margin-top:12px;">
+                    <span class="page-info">共 ${item.useRecords.length} 条记录，每页 10 条</span>
+                    <div class="page-buttons">
+                        <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 16px;">
+            <button class="btn btn-primary" onclick="closeModal()">关闭</button>
+        </div>
+    `);
+}
+
 function editCoupon(id) {
-    showToast('编辑优惠券: ' + id, 'info');
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    showModal('编辑优惠券', `
+        <div class="form-section">
+            <div class="form-group">
+                <label>优惠券名称</label>
+                <input type="text" class="form-control" id="editCouponNameInput" value="${item.name}">
+            </div>
+            <div class="form-group">
+                <label>优惠券类型</label>
+                <select class="form-control" id="couponServiceTypeInput">
+                    <option value="monthly_rent" ${item.serviceType === 'monthly_rent' ? 'selected' : ''}>月租金</option>
+                    <option value="first_month_rent" ${item.serviceType === 'first_month_rent' ? 'selected' : ''}>首月租金</option>
+                    <option value="service_fee" ${item.serviceType === 'service_fee' ? 'selected' : ''}>服务费</option>
+                    <option value="marketing" ${item.serviceType === 'marketing' ? 'selected' : ''}>营销推广</option>
+                    <option value="other" ${item.serviceType === 'other' ? 'selected' : ''}>其他费用</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>优惠方式</label>
+                <select class="form-control" id="editCouponDiscountTypeInput" onchange="onCouponDiscountTypeChange('editCouponDiscountTypeInput', 'editCouponDiscountValueInput', 'editCouponDiscountValueLabel')">
+                    <option value="amount" ${item.discountType !== 'discount' ? 'selected' : ''}>固定金额/值</option>
+                    <option value="discount" ${item.discountType === 'discount' ? 'selected' : ''}>折扣</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><span id="editCouponDiscountValueLabel">${getCouponDiscountValueLabel(item.discountType)}</span></label>
+                <input type="number" class="form-control" id="editCouponDiscountValueInput" min="0" step="0.01" value="${item.discountValue || ''}">
+            </div>
+            <div class="form-group">
+                <label>优惠内容</label>
+                <input type="text" class="form-control" id="editCouponDiscountInput" value="${item.discount}" placeholder="可选，不填将按优惠方式自动生成">
+            </div>
+            <div class="form-group">
+                    <label>使用条件</label>
+                    <input type="text" class="form-control" id="couponConditionInput" placeholder="如：满2000元可用">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>有效期开始</label>
+                    <input type="text" class="form-control" id="couponValidStartInput" placeholder="2026年05月12日">
+                </div>
+                <div class="form-group">
+                    <label>有效期结束</label>
+                    <input type="text" class="form-control" id="couponValidEndInput" placeholder="2026年12月31日">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>发放总量</label>
+                    <input type="number" class="form-control" id="couponTotalInput" value="100" min="1">
+                </div>
+                <div class="form-group">
+                    <label>使用范围</label>
+                    <select class="form-control" id="couponScopeTypeInput" onchange="onCouponScopeChange()">
+                        <option value="all">全平台可用</option>
+                        <option value="houses">指定房源</option>
+                        <option value="marketing">营销产品可用</option>
+                    </select>
+                </div>
+                <div class="form-group"></div>
+            </div>
+            ${buildCouponHousePicker([])}
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="createCoupon()">保存</button>
+        </div>
+    `);
+    showModal('新建优惠券', content);
+    setTimeout(function() {
+        renderCouponHousePicker([]);
+        onCouponTypeChange();
+    }, 0);
 }
 
-// 删除优惠券
+function createCoupon() {
+    var name = document.getElementById('couponNameInput')?.value.trim();
+    if (!name) {
+        showToast('请输入优惠券名称', 'error');
+        return;
+    }
+    var type = document.getElementById('couponTypeInput')?.value || 'platform_c';
+    var serviceType = document.getElementById('couponServiceTypeInput')?.value || 'monthly_rent';
+    var discountType = document.getElementById('couponDiscountTypeInput')?.value || 'amount';
+    var discount = document.getElementById('couponDiscountInput')?.value.trim() || '满1000减100元';
+    var condition = document.getElementById('couponConditionInput')?.value.trim();
+    var validStart = formatDateToCn(document.getElementById('couponValidStartInput')?.value);
+    var validEnd = formatDateToCn(document.getElementById('couponValidEndInput')?.value);
+    if (!condition) {
+        showToast('请输入使用条件', 'error');
+        return;
+    }
+    if (!validStart || !validEnd) {
+        showToast('请选择有效期', 'error');
+        return;
+    }
+    if (validStart > validEnd) {
+        showToast('有效期开始时间不能晚于结束时间', 'error');
+        return;
+    }
+    var total = parseInt(document.getElementById('couponTotalInput')?.value, 10) || 100;
+    var scopeType = document.getElementById('couponScopeTypeInput')?.value || 'all';
+    var relatedHouses = scopeType === 'houses' ? getSelectedCouponHouseIds() : [];
+    if (scopeType === 'houses' && !relatedHouses.length) {
+        showToast('请选择关联房源', 'error');
+        return;
+    }
+    var scope = scopeType === 'marketing' ? '营销产品可用' : (scopeType === 'all' ? '全平台房源' : '指定房源');
+    couponList.unshift({
+        id: Date.now(),
+        name: name,
+        type: type,
+        serviceType: serviceType,
+        discountType: discountType,
+        discount: discount,
+        condition: condition,
+        valid: validStart + ' 至 ' + validEnd,
+        total: total,
+        claimed: 0,
+        used: 0,
+        status: 'pending',
+        scope: scope,
+        scopeType: scopeType,
+        relatedHouses: relatedHouses,
+        claimTrend: [],
+        useRecords: []
+    });
+    closeModal();
+    renderCouponList();
+    showToast('优惠券已创建', 'success');
+}
+
+function viewCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    var status = getCouponStatus(item.status);
+    var useRate = item.claimed ? Math.round(item.used / item.claimed * 100) : 0;
+    var totalDiscount = item.useRecords.reduce(function(sum, record) { return sum + record.amount; }, 0);
+    var trendMax = Math.max.apply(null, item.claimTrend.map(function(point) { return point.count; }).concat([1]));
+    var trendHtml = item.claimTrend.length ? item.claimTrend.map(function(point) {
+        var height = Math.max(10, Math.round(point.count / trendMax * 96));
+        return '<div class="coupon-trend-bar"><div class="bar" style="height:' + height + 'px;"></div><span>' + point.date + '</span><em>' + point.count + '</em></div>';
+    }).join('') : '<div style="color:#8c8c8c;padding:16px;text-align:center;">暂无领取趋势数据</div>';
+    var recordsHtml = item.useRecords.length ? item.useRecords.map(function(record) {
+        return '<tr><td>' + record.user + '</td><td>' + record.house + '</td><td>' + record.time + '</td><td>¥' + record.amount + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="text-align:center;color:#8c8c8c;">暂无使用明细</td></tr>';
+    var relatedText = item.scopeType === 'marketing' ? '营销产品' : (item.scopeType === 'all' ? '全平台房源' : ((item.relatedHouses || []).length + ' 套房源'));
+    showModal('优惠券详情', `
+        <div class="tabs coupon-detail-tabs">
+            <button class="tab-btn active" data-tab="coupon-basic">基础信息</button>
+            <button class="tab-btn" data-tab="coupon-stats">领取统计</button>
+            <button class="tab-btn" data-tab="coupon-records">使用明细</button>
+        </div>
+        <div class="tab-contents" style="margin-top:16px;">
+            <div class="tab-content active" data-tab="coupon-basic">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>优惠券名称</label><span>${item.name}</span></div>
+                    <div class="detail-item"><label>优惠券归属</label><span>${getCouponOwnerText(item.type)}</span></div>
+                    <div class="detail-item"><label>优惠券类型</label><span>${getCouponServiceTypeText(item.serviceType)}</span></div>
+                    <div class="detail-item"><label>优惠方式</label><span>${getCouponDiscountTypeText(item.discountType)}</span></div>
+                    <div class="detail-item"><label>优惠内容</label><span>${item.discount}</span></div>
+                    <div class="detail-item"><label>使用条件</label><span>${item.condition}</span></div>
+                    <div class="detail-item"><label>有效期</label><span>${item.valid}</span></div>
+                    <div class="detail-item"><label>状态</label><span>${status.text}</span></div>
+                    <div class="detail-item"><label>发放总量</label><span>${item.total}</span></div>
+                    <div class="detail-item"><label>使用范围</label><span>${item.scope}</span></div>
+                    <div class="detail-item"><label>关联房源</label><span>${relatedText}</span></div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-stats">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>已领取</label><span>${item.claimed}</span></div>
+                    <div class="detail-item"><label>已使用</label><span>${item.used}</span></div>
+                    <div class="detail-item"><label>使用率</label><span>${useRate}%</span></div>
+                    <div class="detail-item"><label>核销金额</label><span>¥${totalDiscount.toLocaleString()}</span></div>
+                </div>
+                <div class="section-card" style="margin-top:16px;">
+                    <div class="section-header"><h3>领取趋势</h3></div>
+                    <div class="coupon-trend-chart">${trendHtml}</div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-records">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>使用用户</th><th>房源</th><th>使用时间</th><th>优惠金额</th></tr></thead>
+                        <tbody>${recordsHtml}</tbody>
+                    </table>
+                </div>
+                <div class="pagination" style="margin-top:12px;">
+                    <span class="page-info">共 ${item.useRecords.length} 条记录，每页 10 条</span>
+                    <div class="page-buttons">
+                        <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 16px;">
+            <button class="btn btn-primary" onclick="closeModal()">关闭</button>
+        </div>
+    `);
+}
+
+function editCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    showModal('编辑优惠券', `
+        <div class="form-section">
+            <div class="form-group">
+                <label>优惠券名称</label>
+                <input type="text" class="form-control" id="editCouponNameInput" value="${item.name}">
+            </div>
+            <div class="form-group">
+                <label>优惠券类型</label>
+                <select class="form-control" id="couponServiceTypeInput">
+                    <option value="monthly_rent" ${item.serviceType === 'monthly_rent' ? 'selected' : ''}>月租金</option>
+                    <option value="first_month_rent" ${item.serviceType === 'first_month_rent' ? 'selected' : ''}>首月租金</option>
+                    <option value="service_fee" ${item.serviceType === 'service_fee' ? 'selected' : ''}>服务费</option>
+                    <option value="marketing" ${item.serviceType === 'marketing' ? 'selected' : ''}>营销推广</option>
+                    <option value="other" ${item.serviceType === 'other' ? 'selected' : ''}>其他费用</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>优惠方式</label>
+                <select class="form-control" id="editCouponDiscountTypeInput">
+                    <option value="amount" ${item.discountType !== 'discount' ? 'selected' : ''}>固定金额/值</option>
+                    <option value="discount" ${item.discountType === 'discount' ? 'selected' : ''}>折扣</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>优惠内容</label>
+                <input type="text" class="form-control" id="editCouponDiscountInput" value="${item.discount}">
+            </div>
+            <div class="form-group">
+                <label>使用条件</label>
+                <input type="text" class="form-control" id="editCouponConditionInput" value="${item.condition}">
+            </div>
+            <div class="form-group">
+                <label>有效期</label>
+                <input type="text" class="form-control" id="editCouponValidInput" value="${item.valid}" placeholder="2026年05月12日 至 2026年12月31日">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>优惠券归属</label>
+                    <select class="form-control" id="couponTypeInput" onchange="onCouponTypeChange()">
+                        <option value="platform_b" ${item.type === 'platform_b' ? 'selected' : ''}>平台类（B端）</option>
+                        <option value="platform_c" ${(item.type === 'platform_c' || item.type === 'platform') ? 'selected' : ''}>平台类（C端）</option>
+                        <option value="merchant" ${item.type === 'merchant' ? 'selected' : ''}>商家类</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>使用范围</label>
+                    <select class="form-control" id="couponScopeTypeInput" onchange="onCouponScopeChange()">
+                        <option value="all" ${item.scopeType === 'all' ? 'selected' : ''}>全平台可用</option>
+                        <option value="houses" ${item.scopeType === 'houses' ? 'selected' : ''}>指定房源</option>
+                        <option value="marketing" ${item.scopeType === 'marketing' ? 'selected' : ''}>营销产品可用</option>
+                    </select>
+                </div>
+            </div>
+            ${buildCouponHousePicker(item.relatedHouses || [])}
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="saveCoupon(${item.id})">保存</button>
+        </div>
+    `);
+    setTimeout(function() {
+        renderCouponHousePicker(item.relatedHouses || []);
+        onCouponTypeChange();
+    }, 0);
+}
+
+function saveCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    item.name = document.getElementById('editCouponNameInput')?.value.trim() || item.name;
+    item.serviceType = document.getElementById('couponServiceTypeInput')?.value || item.serviceType || 'monthly_rent';
+    item.discountType = document.getElementById('editCouponDiscountTypeInput')?.value || item.discountType || 'amount';
+    item.discount = document.getElementById('editCouponDiscountInput')?.value.trim() || item.discount;
+    item.condition = document.getElementById('editCouponConditionInput')?.value.trim() || item.condition;
+    item.valid = formatDateRangeToCn(document.getElementById('editCouponValidInput')?.value.trim()) || item.valid;
+    item.type = document.getElementById('couponTypeInput')?.value || item.type;
+    item.scopeType = document.getElementById('couponScopeTypeInput')?.value || item.scopeType;
+    if (item.type === 'platform_b') item.serviceType = 'marketing';
+    if (item.type !== 'platform_b' && item.serviceType === 'marketing') item.serviceType = 'monthly_rent';
+    item.relatedHouses = item.scopeType === 'houses' ? getSelectedCouponHouseIds() : [];
+    item.scope = item.scopeType === 'marketing' ? '营销产品可用' : (item.scopeType === 'all' ? '全平台房源' : '指定房源');
+    closeModal();
+    renderCouponList();
+    showToast('优惠券已保存', 'success');
+}
+
 function deleteCoupon(id) {
     if (confirm('确定删除该优惠券吗？')) {
+        couponList = couponList.filter(function(item) { return item.id !== id; });
+        renderCouponList();
         showToast('优惠券已删除', 'success');
     }
+}
+
+document.addEventListener('DOMContentLoaded', initCouponModule);
+
+// 覆盖优惠券弹窗的最终交互定义，确保新增字段和详情页签按当前方案执行。
+function createCoupon() {
+    var name = document.getElementById('couponNameInput')?.value.trim();
+    if (!name) {
+        showToast('请输入优惠券名称', 'error');
+        return;
+    }
+    var type = document.getElementById('couponTypeInput')?.value || 'platform_c';
+    var serviceType = document.getElementById('couponServiceTypeInput')?.value || 'monthly_rent';
+    var discountType = document.getElementById('couponDiscountTypeInput')?.value || 'amount';
+    var discountValue = parseFloat(document.getElementById('couponDiscountValueInput')?.value);
+    if (!discountValue || discountValue <= 0) {
+        showToast(discountType === 'discount' ? '请输入折扣值' : '请输入固定值', 'error');
+        return;
+    }
+    var discount = document.getElementById('couponDiscountInput')?.value.trim() || buildCouponDiscountText(discountType, discountValue, type);
+    var condition = document.getElementById('couponConditionInput')?.value.trim();
+    var validStartRaw = document.getElementById('couponValidStartInput')?.value || '';
+    var validEndRaw = document.getElementById('couponValidEndInput')?.value || '';
+    if (!condition) {
+        showToast('请输入使用条件', 'error');
+        return;
+    }
+    if (!validStartRaw || !validEndRaw) {
+        showToast('请选择有效期', 'error');
+        return;
+    }
+    if (validStartRaw > validEndRaw) {
+        showToast('有效期开始时间不能晚于结束时间', 'error');
+        return;
+    }
+    var total = parseInt(document.getElementById('couponTotalInput')?.value, 10) || 100;
+    var scopeType = document.getElementById('couponScopeTypeInput')?.value || 'all';
+    var relatedHouses = scopeType === 'houses' ? getSelectedCouponHouseIds() : [];
+    if (scopeType === 'houses' && !relatedHouses.length) {
+        showToast('请选择关联房源', 'error');
+        return;
+    }
+    couponList.unshift({
+        id: Date.now(),
+        name: name,
+        type: type,
+        serviceType: serviceType,
+        discountType: discountType,
+        discountValue: discountValue,
+        discount: discount,
+        condition: condition,
+        valid: formatDateToCn(validStartRaw) + ' 至 ' + formatDateToCn(validEndRaw),
+        total: total,
+        claimed: 0,
+        used: 0,
+        status: 'pending',
+        scope: scopeType === 'marketing' ? '营销产品可用' : (scopeType === 'all' ? '全平台房源' : '指定房源'),
+        scopeType: scopeType,
+        relatedHouses: relatedHouses,
+        claimTrend: [],
+        useRecords: []
+    });
+    closeModal();
+    renderCouponList();
+    showToast('优惠券已创建', 'success');
+}
+
+function viewCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    var status = getCouponStatus(item.status);
+    var useRate = item.claimed ? Math.round(item.used / item.claimed * 100) : 0;
+    var totalDiscount = item.useRecords.reduce(function(sum, record) { return sum + record.amount; }, 0);
+    var trendMax = Math.max.apply(null, item.claimTrend.map(function(point) { return point.count; }).concat([1]));
+    var trendHtml = item.claimTrend.length ? item.claimTrend.map(function(point) {
+        var height = Math.max(10, Math.round(point.count / trendMax * 96));
+        return '<div class="coupon-trend-bar"><div class="bar" style="height:' + height + 'px;"></div><span>' + point.date + '</span><em>' + point.count + '</em></div>';
+    }).join('') : '<div style="color:#8c8c8c;padding:16px;text-align:center;">暂无领取趋势数据</div>';
+    var recordsHtml = item.useRecords.length ? item.useRecords.map(function(record) {
+        return '<tr><td>' + record.user + '</td><td>' + record.house + '</td><td>' + record.time + '</td><td>¥' + record.amount + '</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="text-align:center;color:#8c8c8c;">暂无使用明细</td></tr>';
+    var relatedText = item.scopeType === 'marketing' ? '营销产品' : (item.scopeType === 'all' ? '全平台房源' : ((item.relatedHouses || []).length + ' 套房源'));
+    showModal('优惠券详情', `
+        <div class="tabs coupon-detail-tabs">
+            <button class="tab-btn active" data-tab="coupon-basic">基础信息</button>
+            <button class="tab-btn" data-tab="coupon-stats">领取统计</button>
+            <button class="tab-btn" data-tab="coupon-records">使用明细</button>
+        </div>
+        <div class="tab-contents" style="margin-top:16px;">
+            <div class="tab-content active" data-tab="coupon-basic">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>优惠券名称</label><span>${item.name}</span></div>
+                    <div class="detail-item"><label>优惠券归属</label><span>${getCouponOwnerText(item.type)}</span></div>
+                    <div class="detail-item"><label>优惠券类型</label><span>${getCouponServiceTypeText(item.serviceType)}</span></div>
+                    <div class="detail-item"><label>优惠方式</label><span>${getCouponDiscountTypeText(item.discountType)}</span></div>
+                    <div class="detail-item"><label>${getCouponDiscountValueLabel(item.discountType)}</label><span>${item.discountValue || '-'}</span></div>
+                    <div class="detail-item"><label>优惠内容</label><span>${item.discount}</span></div>
+                    <div class="detail-item"><label>使用条件</label><span>${item.condition}</span></div>
+                    <div class="detail-item"><label>有效期</label><span>${item.valid}</span></div>
+                    <div class="detail-item"><label>状态</label><span>${status.text}</span></div>
+                    <div class="detail-item"><label>发放总量</label><span>${item.total}</span></div>
+                    <div class="detail-item"><label>使用范围</label><span>${item.scope}</span></div>
+                    <div class="detail-item"><label>关联房源</label><span>${relatedText}</span></div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-stats">
+                <div class="detail-grid">
+                    <div class="detail-item"><label>已领取</label><span>${item.claimed}</span></div>
+                    <div class="detail-item"><label>已使用</label><span>${item.used}</span></div>
+                    <div class="detail-item"><label>使用率</label><span>${useRate}%</span></div>
+                    <div class="detail-item"><label>核销金额</label><span>¥${totalDiscount.toLocaleString()}</span></div>
+                </div>
+                <div class="section-card" style="margin-top:16px;">
+                    <div class="section-header"><h3>领取趋势</h3></div>
+                    <div class="coupon-trend-chart">${trendHtml}</div>
+                </div>
+            </div>
+            <div class="tab-content" data-tab="coupon-records">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>使用用户</th><th>房源</th><th>使用时间</th><th>优惠金额</th></tr></thead>
+                        <tbody>${recordsHtml}</tbody>
+                    </table>
+                </div>
+                <div class="pagination" style="margin-top:12px;">
+                    <span class="page-info">共 ${item.useRecords.length} 条记录，每页 10 条</span>
+                    <div class="page-buttons">
+                        <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 16px;">
+            <button class="btn btn-primary" onclick="closeModal()">关闭</button>
+        </div>
+    `);
+}
+
+function editCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    showModal('编辑优惠券', `
+        <div class="form-section">
+            <div class="form-group">
+                <label>优惠券名称</label>
+                <input type="text" class="form-control" id="editCouponNameInput" value="${item.name}">
+            </div>
+            <div class="form-group">
+                <label>优惠券类型</label>
+                <select class="form-control" id="couponServiceTypeInput">
+                    <option value="monthly_rent" ${item.serviceType === 'monthly_rent' ? 'selected' : ''}>月租金</option>
+                    <option value="first_month_rent" ${item.serviceType === 'first_month_rent' ? 'selected' : ''}>首月租金</option>
+                    <option value="service_fee" ${item.serviceType === 'service_fee' ? 'selected' : ''}>服务费</option>
+                    <option value="marketing" ${item.serviceType === 'marketing' ? 'selected' : ''}>营销推广</option>
+                    <option value="other" ${item.serviceType === 'other' ? 'selected' : ''}>其他费用</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>优惠方式</label>
+                <select class="form-control" id="editCouponDiscountTypeInput" onchange="onCouponDiscountTypeChange('editCouponDiscountTypeInput', 'editCouponDiscountValueInput', 'editCouponDiscountValueLabel')">
+                    <option value="amount" ${item.discountType !== 'discount' ? 'selected' : ''}>固定金额/值</option>
+                    <option value="discount" ${item.discountType === 'discount' ? 'selected' : ''}>折扣</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><span id="editCouponDiscountValueLabel">${getCouponDiscountValueLabel(item.discountType)}</span></label>
+                <input type="number" class="form-control" id="editCouponDiscountValueInput" min="0" step="0.01" value="${item.discountValue || ''}">
+            </div>
+            <div class="form-group">
+                <label>优惠内容</label>
+                <input type="text" class="form-control" id="editCouponDiscountInput" value="${item.discount}" placeholder="可选，不填将按优惠方式自动生成">
+            </div>
+            <div class="form-group">
+                <label>使用条件</label>
+                <input type="text" class="form-control" id="editCouponConditionInput" value="${item.condition}">
+            </div>
+            <div class="form-group">
+                <label>有效期</label>
+                <input type="text" class="form-control" id="editCouponValidInput" value="${item.valid}" placeholder="2026年05月12日 至 2026年12月31日">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>优惠券归属</label>
+                    <select class="form-control" id="couponTypeInput" onchange="onCouponTypeChange()">
+                        <option value="platform_b" ${item.type === 'platform_b' ? 'selected' : ''}>平台类（B端）</option>
+                        <option value="platform_c" ${(item.type === 'platform_c' || item.type === 'platform') ? 'selected' : ''}>平台类（C端）</option>
+                        <option value="merchant" ${item.type === 'merchant' ? 'selected' : ''}>商家类</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>使用范围</label>
+                    <select class="form-control" id="couponScopeTypeInput" onchange="onCouponScopeChange()">
+                        <option value="all" ${item.scopeType === 'all' ? 'selected' : ''}>全平台可用</option>
+                        <option value="houses" ${item.scopeType === 'houses' ? 'selected' : ''}>指定房源</option>
+                        <option value="marketing" ${item.scopeType === 'marketing' ? 'selected' : ''}>营销产品可用</option>
+                    </select>
+                </div>
+            </div>
+            ${buildCouponHousePicker(item.relatedHouses || [])}
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeModal()">取消</button>
+            <button class="btn btn-primary" onclick="saveCoupon(${item.id})">保存</button>
+        </div>
+    `);
+    setTimeout(function() {
+        renderCouponHousePicker(item.relatedHouses || []);
+        onCouponTypeChange();
+        onCouponDiscountTypeChange('editCouponDiscountTypeInput', 'editCouponDiscountValueInput', 'editCouponDiscountValueLabel');
+    }, 0);
+}
+
+function saveCoupon(id) {
+    var item = couponList.find(function(coupon) { return coupon.id === id; });
+    if (!item) return;
+    var discountType = document.getElementById('editCouponDiscountTypeInput')?.value || item.discountType || 'amount';
+    var discountValue = parseFloat(document.getElementById('editCouponDiscountValueInput')?.value);
+    if (!discountValue || discountValue <= 0) {
+        showToast(discountType === 'discount' ? '请输入折扣值' : '请输入固定值', 'error');
+        return;
+    }
+    item.name = document.getElementById('editCouponNameInput')?.value.trim() || item.name;
+    item.serviceType = document.getElementById('couponServiceTypeInput')?.value || item.serviceType || 'monthly_rent';
+    item.discountType = discountType;
+    item.discountValue = discountValue;
+    item.type = document.getElementById('couponTypeInput')?.value || item.type;
+    item.discount = document.getElementById('editCouponDiscountInput')?.value.trim() || buildCouponDiscountText(discountType, discountValue, item.type);
+    item.condition = document.getElementById('editCouponConditionInput')?.value.trim() || item.condition;
+    item.valid = formatDateRangeToCn(document.getElementById('editCouponValidInput')?.value.trim()) || item.valid;
+    item.scopeType = document.getElementById('couponScopeTypeInput')?.value || item.scopeType;
+    if (item.type === 'platform_b') item.serviceType = 'marketing';
+    if (item.type !== 'platform_b' && item.serviceType === 'marketing') item.serviceType = 'monthly_rent';
+    item.relatedHouses = item.scopeType === 'houses' ? getSelectedCouponHouseIds() : [];
+    item.scope = item.scopeType === 'marketing' ? '营销产品可用' : (item.scopeType === 'all' ? '全平台房源' : '指定房源');
+    closeModal();
+    renderCouponList();
+    showToast('优惠券已保存', 'success');
 }

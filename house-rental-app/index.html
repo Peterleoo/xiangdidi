@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>象滴滴 - 品质租房平台</title>
+    <title>象滴滴</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,7 +13,12 @@
             <div class="nav-left">
                 <span class="back-btn" id="backBtn" style="display: none;">‹</span>
                 <span class="nav-title" id="navTitle">象滴滴</span>
-                <span class="nav-subtitle" id="navSubtitle">品质租房平台</span>
+                <div class="city-picker nav-city-picker" id="cityPicker">
+                    <span class="loc-icon">📍</span>
+                    <span class="city-name" id="currentCity">长沙</span>
+                    <span class="city-arrow">▼</span>
+                </div>
+                <span class="nav-subtitle" id="navSubtitle"></span>
             </div>
             <div class="nav-right">
                 <span class="more-btn">⋯</span>
@@ -27,51 +32,57 @@
 
         <!-- ========== 首页 ========== -->
         <div class="page" id="homePage">
-            <div class="banner-section">
-                <div class="banner-content">
-                    <div class="banner-text">
-                        <h1>品质好房<br>真实可靠</h1>
+            <!-- 顶部品牌导航区 -->
+            <div class="home-header">
+                <div class="home-carousel">
+                    <div class="carousel-copy">
+                        <h1>品质租房</h1>
+                        <p>真实可靠 · 安心租好房</p>
                     </div>
-                    <div class="banner-image">
-                        <div class="room-preview">
-                            <img src="https://picsum.photos/seed/banner/200/150" alt="房间">
-                            <span class="badge">房源核验保障</span>
-                            <span class="sub-badge">安心租好房</span>
-                        </div>
+                    <div class="carousel-dots">
+                        <span class="active"></span>
+                        <span></span>
+                        <span></span>
                     </div>
                 </div>
             </div>
 
-            <div class="category-tabs">
-                <span class="tab active" data-cat="all">全部</span>
-                <span class="tab" data-cat="whole">整租</span>
-                <span class="tab" data-cat="share">合租</span>
-                <span class="tab" data-cat="single">独栋</span>
-                <span class="tab" data-cat="short">短租</span>
+            <!-- 功能卡片区 -->
+            <div class="home-functions">
+                <!-- 分类Tab -->
+                <div class="home-tabs">
+                    <span class="home-tab active" data-cat="all">全部</span>
+                    <span class="home-tab" data-cat="apartment">公寓</span>
+                    <span class="home-tab" data-cat="residence">住宅</span>
+                    <span class="home-tab" data-cat="flat">大平层</span>
+                    <span class="home-tab" data-cat="garden">洋房</span>
+                    <span class="home-tab" data-cat="villa">别墅</span>
+                </div>
+
+                <!-- 搜索栏 -->
+                <div class="home-search-bar">
+                    <div class="hs-search-box" onclick="navigate('/search')">
+                        <span class="hs-icon">🔍</span>
+                        <span class="hs-placeholder">小区/地铁站/商圈/上班地点</span>
+                    </div>
+                    <div class="hs-actions">
+                        <span class="hs-more">···</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="search-section">
-                <div class="location-picker">
-                    <span>长沙</span>
-                    <span class="arrow">▼</span>
-                </div>
-                <div class="search-box">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" placeholder="商圈/小区/地铁/地点" id="searchInput">
-                </div>
+            <!-- 筛选排序栏 -->
+            <div class="filter-bar">
+                <span class="filter-item active">位置 <em>▼</em></span>
+                <span class="filter-item">户型 <em>▼</em></span>
+                <span class="filter-item">租金 <em>▼</em></span>
+                <span class="filter-item">更多 <em>▼</em></span>
+                <span class="filter-item">排序 <em>▼</em></span>
             </div>
 
-            <button class="search-btn" id="searchBtn">查看房源</button>
-
-            <!-- 瀑布流推荐房源 -->
-            <div class="section waterfall-section">
-                <div class="section-header">
-                    <h3>推荐房源</h3>
-                    <span class="more" onclick="navigate('/list')">更多房源 ›</span>
-                </div>
-                <div class="waterfall" id="waterfallList">
-                    <!-- JS动态渲染瀑布流卡片 -->
-                </div>
+            <!-- 瀑布流房源列表 -->
+            <div class="house-waterfall" id="houseWaterfall">
+                <!-- JS动态渲染 -->
             </div>
 
             <!-- 产品入驻入口 -->
@@ -82,7 +93,7 @@
                     </div>
                     <div class="settle-text">
                         <h4>产品入驻申请</h4>
-                        <p>公寓/品牌公寓/房东，免费入驻平台</p>
+                        <p>公寓品牌方，免费入驻平台</p>
                     </div>
                     <span class="settle-arrow">›</span>
                 </div>
@@ -133,6 +144,14 @@
                 </div>
 
                 <div class="house-tags-row" id="detailTags"></div>
+
+                <div class="detail-coupon-section">
+                    <div class="detail-coupon-head">
+                        <h3>可领优惠券</h3>
+                        <span onclick="navigate('coupons')">我的券包 ›</span>
+                    </div>
+                    <div class="detail-coupon-list" id="detailCouponList"></div>
+                </div>
 
                 <div class="location-card">
                     <div class="location-info">
@@ -319,6 +338,24 @@
             </div>
         </div>
 
+        <!-- ========== 城市切换页面 ========== -->
+        <div class="page" id="cityPage">
+            <div class="city-switch-page">
+                <div class="city-current-card">
+                    <span class="city-current-label">当前城市</span>
+                    <strong id="cityPageCurrent">长沙</strong>
+                </div>
+                <div class="city-section">
+                    <h3>热门城市</h3>
+                    <div class="city-grid" id="hotCityGrid"></div>
+                </div>
+                <div class="city-section">
+                    <h3>全部城市</h3>
+                    <div class="city-list" id="allCityList"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- ========== 个人中心页面 ========== -->
         <div class="page" id="profilePage">
             <!-- 已登录状态 -->
@@ -339,6 +376,11 @@
                     <div class="pf-menu-item" onclick="navigate('favorites')">
                         <span class="pf-menu-dot"></span>
                         <span class="pf-menu-text">我的收藏</span>
+                    </div>
+                    <div class="pf-menu-item" onclick="navigate('coupons')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的优惠券</span>
+                        <span class="pf-menu-extra" data-coupon-count>0张</span>
                     </div>
                     <div class="pf-menu-item">
                         <span class="pf-menu-dot"></span>
@@ -383,6 +425,11 @@
                         <span class="pf-menu-dot"></span>
                         <span class="pf-menu-text">我的收藏</span>
                     </div>
+                    <div class="pf-menu-item" onclick="navigate('coupons')">
+                        <span class="pf-menu-dot"></span>
+                        <span class="pf-menu-text">我的优惠券</span>
+                        <span class="pf-menu-extra" data-coupon-count>0张</span>
+                    </div>
                     <div class="pf-menu-item">
                         <span class="pf-menu-dot"></span>
                         <span class="pf-menu-text">我的预约</span>
@@ -408,7 +455,7 @@
             <div class="login-container">
                 <div class="login-logo">
                     <h1>🐘 象滴滴</h1>
-                    <p>品质租房平台</p>
+                    <p>真实可靠 · 安心租好房</p>
                 </div>
                 <div class="login-wechat">
                     <div class="wechat-login-btn" id="wechatLoginBtn">
@@ -441,6 +488,22 @@
                 <span class="empty-icon">💔</span>
                 <p>还没有收藏房源</p>
                 <button class="go-browse-btn" onclick="navigate('home')">去看看</button>
+            </div>
+        </div>
+
+        <!-- ========== 我的优惠券页面 ========== -->
+        <div class="page" id="couponsPage">
+            <div class="fav-header">
+                <h3>我的优惠券</h3>
+                <span class="fav-count" id="couponPageCount">0张</span>
+            </div>
+            <div class="coupon-list" id="couponList">
+                <!-- JS动态渲染 -->
+            </div>
+            <div class="fav-empty" id="couponEmpty" style="display:none;">
+                <span class="empty-icon">券</span>
+                <p>还没有领取优惠券</p>
+                <button class="go-browse-btn" onclick="navigate('home')">去领券</button>
             </div>
         </div>
 
@@ -576,12 +639,8 @@
                 <h3>入驻信息</h3>
 
                 <div class="form-group">
-                    <label>入驻类型 <span class="required">*</span></label>
-                    <div class="form-radio-group" id="settleType">
-                        <span class="form-radio active" data-value="apartment">品牌公寓</span>
-                        <span class="form-radio" data-value="landlord">个人房东</span>
-                        <span class="form-radio" data-value="agent">经纪人</span>
-                    </div>
+                    <label>品牌公寓</label>
+                    <p class="settle-type-desc">仅限公寓品牌方入驻</p>
                 </div>
 
                 <div class="form-group">
@@ -595,23 +654,13 @@
                 </div>
 
                 <div class="form-group">
-                    <label>公司/品牌名称</label>
-                    <input type="text" class="form-input" id="settleCompany" placeholder="品牌公寓请填写品牌名称">
+                    <label>公寓/品牌名称 <span class="required">*</span></label>
+                    <input type="text" class="form-input" id="settleCompany" placeholder="请填写公寓/品牌名称">
                 </div>
 
                 <div class="form-group">
                     <label>房源所在城市 <span class="required">*</span></label>
                     <input type="text" class="form-input" id="settleCity" placeholder="如：长沙" value="长沙">
-                </div>
-
-                <div class="form-group">
-                    <label>预计房源数量</label>
-                    <div class="form-radio-group" id="settleCount">
-                        <span class="form-radio" data-value="1-10">1-10套</span>
-                        <span class="form-radio active" data-value="11-50">11-50套</span>
-                        <span class="form-radio" data-value="51-200">51-200套</span>
-                        <span class="form-radio" data-value="200+">200套以上</span>
-                    </div>
                 </div>
 
                 <div class="form-group">

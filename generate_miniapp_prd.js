@@ -590,15 +590,14 @@ const doc = new Document({
 
             createHeading('3.10.5 界面及交互', 3),
             createSubParagraph('界面元素：'),
-            createParagraph('• 顶部引导区：蓝色渐变背景 + "入驻象滴滴"标题 + 副标题'),
+            createParagraph('• 顶部引导区：蓝色渐变背景 + "入驻象滴滴"标题 + 副标题"仅限公寓品牌方入驻"'),
             createParagraph('• 流程步骤：填写信息 → 提交审核 → 审核通过 → 发布房源（4步横向流程条）'),
-            createParagraph('• 入驻表单：入驻类型（品牌公寓/个人房东/经纪人）、联系人姓名、联系电话、公司/品牌名称、房源城市、预计房源数量、补充说明'),
+            createParagraph('• 入驻表单：联系人姓名、联系电话、公寓/品牌名称、房源城市、补充说明（均为必填项）'),
             createParagraph('• 协议勾选：入驻协议 + 隐私政策'),
             createParagraph('• 提交按钮：蓝色渐变"提交入驻申请"按钮'),
             createParagraph('• 入驻优势：4宫格展示（海量曝光/快速上架/在线沟通/品牌背书）'),
 
             createSubParagraph('交互说明：'),
-            createParagraph('• 入驻类型/房源数量：单选标签组，点击切换选中状态'),
             createParagraph('• 表单输入：输入框聚焦时边框变蓝，失焦恢复'),
             createParagraph('• 提交验证：必填项为空或手机号格式错误时Toast提示'),
             createParagraph('• 提交成功：按钮变为"提交中..." → "已提交"（绿色） → Toast提示 → 自动返回'),
@@ -618,12 +617,10 @@ const doc = new Document({
 
             createHeading('3.10.8 数据字典', 3),
             createDataDictTable([
-                ['入驻类型', 'Enum', '用户选择', 'apartment/landlord/agent', '是', '品牌公寓/个人房东/经纪人'],
                 ['联系人姓名', 'String', '用户输入', '联系人真实姓名', '是', '最长20字符'],
                 ['联系电话', 'String', '用户输入', '手机号码', '是', '11位手机号'],
-                ['公司名称', 'String', '用户输入', '品牌/公司名称', '否', '品牌公寓必填'],
+                ['公寓/品牌名称', 'String', '用户输入', '公寓或品牌名称', '是', '最长50字符'],
                 ['房源城市', 'String', '用户输入', '房源所在城市', '是', '如"长沙"'],
-                ['房源数量', 'String', '用户选择', '预计房源数量区间', '否', '1-10/11-50/51-200/200+'],
                 ['补充说明', 'String', '用户输入', '房源情况描述', '否', '最长500字符'],
                 ['提交时间', 'DateTime', '系统生成', '申请提交时间', '是', '-'],
                 ['审核状态', 'Enum', '系统生成', 'pending/approved/rejected', '是', '默认pending'],
